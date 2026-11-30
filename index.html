@@ -1060,14 +1060,14 @@
       const numsList = sameOwner.map(x => `*#${x.numero}*`).join(', ');
       const totalUsd = sameOwner.reduce((acc, x) => acc + (x.estado === 'Pagado' ? (String(x.tarifa).includes('Promo') ? 20 : 25) : 0), 0);
 
-      const text = `🎄✨ *COMPROBANTE OFICIAL – GRAN RIFA NAVIDEÑA* ✨🎄\n`
-        + `📱 *Premio:* iPhone 18 Pro Max (256 GB) Nuevo y Sellado\n`
-        + `👤 *Participante:* ${t.nombre || 'Participante'}\n`
-        + `🎟️ *Número(s):* ${numsList}\n`
-        + `📌 *Estado:* ${t.estado.toUpperCase()}\n`
-        + (totalUsd > 0 ? `💵 *Monto Pagado:* $${totalUsd} USD (${t.metodo})\n` : '')
-        + `🎰 *Sorteo:* Jueves 24 de diciembre • Triple Gana (4:00 PM – 2 últimos dígitos sin signo)\n\n`
-        + `¡Mucha suerte! 🍀🎅`;
+      const text = `*COMPROBANTE OFICIAL - GRAN RIFA NAVIDEÑA*\n\n`
+        + `• *Premio:* iPhone 18 Pro Max (256 GB) Nuevo y Sellado\n`
+        + `• *Participante:* ${t.nombre || 'Participante'}\n`
+        + `• *Número(s):* ${numsList}\n`
+        + `• *Estado:* ${t.estado.toUpperCase()}\n`
+        + (totalUsd > 0 ? `• *Monto Pagado:* $${totalUsd} USD (${t.metodo})\n` : '')
+        + `• *Sorteo:* Jueves 24 de diciembre - Triple Gana (4:00 PM - 2 últimos dígitos sin signo)\n\n`
+        + `¡Mucha suerte!`;
 
       const cleanPhone = String(t.telefono || '').replace(/\D/g, '');
       const waPhone = cleanPhone.startsWith('0')
