@@ -404,9 +404,8 @@
           <div>
             <label class="block text-[11px] font-semibold text-gray-400 mb-1">Método de Pago</label>
             <select id="f-metodo" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
-              <option value="Pago Móvil BCV">Pago Móvil BCV</option>
+              <option value="Pago Móvil">Pago Móvil</option>
               <option value="Efectivo">Efectivo ($ USD)</option>
-              <option value="Zelle">Zelle</option>
               <option value="Binance USDT">Binance USDT</option>
             </select>
           </div>
@@ -759,18 +758,20 @@
         ? `Boleto #${nums[0]}`
         : `Boletos: ${nums.map(n => '#' + n).join(', ')} (${nums.length})`;
 
-      const defaultEstado = first.estado === 'Disponible' ? 'Pagado' : first.estado;
+      const isAvail = first.estado === 'Disponible';
+      const defaultEstado = isAvail ? 'Pagado' : first.estado;
       document.querySelectorAll('input[name="f-estado"]').forEach(r => {
         r.checked = r.value === defaultEstado;
       });
 
-      document.getElementById('f-nombre').value = first.nombre || '';
-      document.getElementById('f-telefono').value = first.telefono || '';
+      document.getElementById('f-nombre').value = isAvail ? '' : (first.nombre || '');
+      document.getElementById('f-telefono').value = isAvail ? '' : (first.telefono || '');
       const autoTarifa = nums.length >= 2 && nums.length % 2 === 0
         ? 'Promo 2x $40 ($20 c/u)'
         : (first.tarifa || 'Individual ($25)');
       document.getElementById('f-tarifa').value = autoTarifa;
-      document.getElementById('f-metodo').value = first.metodo || 'Pago Móvil BCV';
+      const savedMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
+      document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : 'Pago Móvil';
 
       const savedBcv = localStorage.getItem(BCV_STORAGE_KEY) || '';
       document.getElementById('f-tasa-bcv').value = savedBcv;
@@ -1267,18 +1268,23 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.tickets) && data.tickets.length === 100) {
-          tickets = data.tickets.map((t, i) => ({
-            numero: String(t.numero ?? i).padStart(2, '0'),
-            nombre: t.nombre || '',
-            telefono: t.telefono || '',
-            estado: t.estado || 'Disponible',
-            metodo: t.metodo || '',
-            tarifa: t.tarifa || 'Individual ($25)',
-            montoUsd: Number(t.montoUsd) || 0,
-            montoBs: Number(t.montoBs) || 0,
-            fecha: t.fecha || '',
-            referencia: t.referencia || ''
-          }));
+          tickets = data.tickets.map((t, i) => {
+            const rawEstado = String(t.estado || 'Disponible');
+            const estado = (rawEstado === 'Pagado' || rawEstado === 'Apartado') ? rawEstado : 'Disponible';
+            const clean = estado === 'Disponible';
+            return {
+              numero: String(t.numero ?? i).padStart(2, '0'),
+              nombre: clean ? '' : (t.nombre || ''),
+              telefono: clean ? '' : (t.telefono || ''),
+              estado,
+              metodo: clean ? '' : (t.metodo || ''),
+              tarifa: t.tarifa || 'Individual ($25)',
+              montoUsd: clean ? 0 : (Number(t.montoUsd) || 0),
+              montoBs: clean ? 0 : (Number(t.montoBs) || 0),
+              fecha: clean ? '' : (t.fecha || ''),
+              referencia: clean ? '' : (t.referencia || '')
+            };
+          });
           saveCachedTickets();
           refreshUI();
           document.getElementById('gas-help-banner')?.classList.add('hidden');
