@@ -352,6 +352,7 @@
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-yellow-400">Sincronización Directa • Google Sheets</span>
           <h3 id="modal-title" class="font-display text-lg font-extrabold text-white">Boleto #00</h3>
+          <div id="modal-pair-badge" class="hidden mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-yellow-500/15 border border-yellow-500/35 text-[11px] font-bold text-yellow-300"></div>
         </div>
         <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/15 text-gray-300 flex items-center justify-center font-bold transition">✕</button>
       </div>
@@ -801,6 +802,30 @@
       document.getElementById('f-fecha').value = first.fecha || nowStr;
       document.getElementById('f-referencia').value = first.referencia || '';
 
+      const pairBadge = document.getElementById('modal-pair-badge');
+      if (pairBadge) {
+        if (nums.length === 1 && !isAvail) {
+          const peers = tickets.filter(t =>
+            t.numero !== first.numero &&
+            t.estado !== 'Disponible' &&
+            first.nombre &&
+            t.nombre.toLowerCase() === first.nombre.toLowerCase() &&
+            t.fecha === first.fecha
+          );
+          if (peers.length > 0) {
+            pairBadge.textContent = `🔗 Pago doble junto al ${peers.map(p => '#' + p.numero).join(', ')}`;
+            pairBadge.classList.remove('hidden');
+          } else if (String(first.referencia || '').includes('Pago doble')) {
+            pairBadge.textContent = `🔗 ${first.referencia}`;
+            pairBadge.classList.remove('hidden');
+          } else {
+            pairBadge.classList.add('hidden');
+          }
+        } else {
+          pairBadge.classList.add('hidden');
+        }
+      }
+
       recalcModalTotals(Boolean(first.montoBs));
       document.getElementById('edit-modal').classList.remove('hidden');
     }
@@ -869,9 +894,16 @@
       const fecha = document.getElementById('f-fecha').value.trim();
       const referencia = document.getElementById('f-referencia').value.trim();
 
+      const isDoublePay = estado !== 'Disponible' && targetNums.length >= 2 && tarifa.includes('Promo');
+
       const updates = targetNums.map(num => {
         const idx = parseInt(num, 10);
         const unitUsd = estado === 'Pagado' ? (tarifa.includes('Promo') ? 20 : 25) : 0;
+        let finalRef = referencia;
+        if (isDoublePay && !referencia.includes('Pago doble')) {
+          const peersList = targetNums.filter(n => n !== num).map(n => `#${n}`).join(', ');
+          finalRef = referencia ? `${referencia} • Pago doble junto al ${peersList}` : `Pago doble junto al ${peersList}`;
+        }
         const updated = estado === 'Disponible'
           ? {
               numero: num,
@@ -895,7 +927,7 @@
               montoUsd: unitUsd,
               montoBs: unitBs,
               fecha,
-              referencia
+              referencia: finalRef
             };
         tickets[idx] = updated;
         return updated;
