@@ -86,8 +86,8 @@
   <div id="toast-box" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Header Sticky -->
-  <header class="sticky top-0 z-30 bg-[#060911]/85 backdrop-blur-xl border-b border-yellow-500/15 shadow-lg shadow-black/30 px-3.5 py-2.5">
-    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2.5">
+  <header class="sticky top-0 z-30 bg-[#060911]/85 backdrop-blur-xl border-b border-yellow-500/15 shadow-lg shadow-black/30 px-3.5 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-yellow-400/20 via-amber-500/10 to-red-500/15 border border-yellow-400/30 flex items-center justify-center text-lg shadow-inner shrink-0">
           🎄
@@ -126,7 +126,7 @@
   </header>
 
   <!-- Contenido Principal -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 pt-3.5 pb-24 space-y-4">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-24 space-y-4">
 
     <!-- Banner de Aviso de Permisos Google Apps Script (solo si falla la conexión externa) -->
     <div id="gas-help-banner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3 text-xs text-amber-200 flex items-start justify-between gap-2.5">
@@ -140,99 +140,124 @@
     </div>
 
     <!-- ==================== VISTA 1: TABLERO (00–99) ==================== -->
-    <section id="view-tablero" class="space-y-3.5">
+    <section id="view-tablero" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-6 items-start">
 
-      <!-- KPIs Compactos en Vivo -->
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="glass-card border border-emerald-500/25 rounded-2xl p-3 relative overflow-hidden">
-          <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-emerald-500/10 blur-xl pointer-events-none"></div>
+      <!-- Panel Izquierdo (Resumen, Progreso y Controles) -->
+      <div class="lg:col-span-4 lg:sticky lg:top-[74px] space-y-3.5">
+
+        <!-- KPIs Compactos en Vivo -->
+        <div class="grid grid-cols-3 lg:grid-cols-2 gap-2.5">
+          <div class="glass-card border border-emerald-500/25 rounded-2xl p-3 relative overflow-hidden">
+            <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-emerald-500/10 blur-xl pointer-events-none"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Pagados</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1 tabular-nums">
+              <span id="kpi-paid" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-400">0<span class="text-xs text-gray-500 font-semibold">/100</span></span>
+              <span id="kpi-paid-usd" class="text-xs font-extrabold text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">$0</span>
+            </div>
+          </div>
+
+          <div class="glass-card border border-amber-500/25 rounded-2xl p-3 relative overflow-hidden">
+            <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-amber-500/10 blur-xl pointer-events-none"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Apartados</span>
+              <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1 tabular-nums">
+              <span id="kpi-reserved" class="font-display text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
+              <span id="kpi-avail" class="text-[11px] font-semibold text-gray-400">100 libres</span>
+            </div>
+          </div>
+
+          <div class="glass-card lg:col-span-2 bg-gradient-to-br from-yellow-500/15 via-amber-500/5 to-transparent border border-yellow-500/35 rounded-2xl p-3 relative overflow-hidden">
+            <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-yellow-400/15 blur-xl pointer-events-none"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-200/80">Ganancia Proyectada</span>
+              <span class="text-[10px] text-yellow-400/90 font-bold">PROY.</span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1 tabular-nums">
+              <span id="kpi-net" class="font-display text-lg sm:text-2xl font-extrabold text-yellow-400">-$1,500</span>
+              <span class="hidden lg:inline text-[11px] text-gray-400">Base premio: $1,500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso hacia Mínimo 80 y Total 100 -->
+        <div class="glass-card border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span id="kpi-min-status" class="font-bold text-yellow-300 flex items-center gap-1.5">Faltan 80 para mínimo</span>
+            <span id="kpi-pct-label" class="font-bold text-emerald-400 tabular-nums">0% completado</span>
+          </div>
+          <div class="relative w-full h-3 bg-gray-900/90 border border-white/5 rounded-full overflow-hidden">
+            <div id="progress-fill" class="relative h-full bg-gradient-to-r from-yellow-500 via-emerald-500 to-emerald-400 transition-all duration-500 rounded-full progress-shimmer" style="width: 0%"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.9)]" style="left: 80%" title="Mínimo 80 boletos"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-gray-500 font-semibold tabular-nums">
+            <span>0</span>
+            <span class="text-gray-300/80" style="margin-left: 58%;">Meta mín: 80</span>
+            <span>100</span>
+          </div>
+        </div>
+
+        <!-- Barra de Herramientas del Tablero -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center gap-2.5 text-[11px] font-medium text-gray-300 bg-white/[0.03] border border-white/[0.07] px-3 py-1.5 rounded-xl">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-emerald-500/30 border border-emerald-400 inline-block"></span> Pagado</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-amber-500/30 border border-amber-400 inline-block"></span> Apartado</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-gray-800 border border-gray-600 inline-block"></span> Libre</span>
+          </div>
+
+          <button id="multi-btn" onclick="toggleMultiSelect()" class="px-3.5 py-2 rounded-xl bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-300 text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+            <span>☑️</span> <span id="multi-btn-text">Selección Múltiple</span>
+          </button>
+        </div>
+
+        <!-- Barra Flotante de Selección Múltiple -->
+        <div id="multi-bar" class="hidden sticky top-[62px] z-20 bg-[#10182B]/95 backdrop-blur-xl border border-yellow-400/60 rounded-2xl p-3 shadow-2xl shadow-yellow-500/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-yellow-300" id="multi-count">0 seleccionados</div>
+            <div class="text-[11px] text-gray-300 font-mono truncate" id="multi-list"></div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="clearMultiSelect()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold transition">Limpiar</button>
+            <button onclick="openBulkModal()" class="px-3.5 py-2 rounded-xl gold-gradient text-gray-950 text-xs font-black shadow-lg shadow-yellow-500/20 active:scale-95 transition">Registrar →</button>
+          </div>
+        </div>
+
+        <!-- Info Rápida del Premio (Visible en escritorio) -->
+        <div class="hidden lg:block glass-card border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Pagados</span>
-            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+            <span class="font-bold text-yellow-300">📱 iPhone 18 Pro Max (256 GB)</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Nuevo y Sellado</span>
           </div>
-          <div class="flex items-baseline justify-between mt-1 tabular-nums">
-            <span id="kpi-paid" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-400">0<span class="text-xs text-gray-500 font-semibold">/100</span></span>
-            <span id="kpi-paid-usd" class="text-xs font-extrabold text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">$0</span>
-          </div>
-        </div>
-
-        <div class="glass-card border border-amber-500/25 rounded-2xl p-3 relative overflow-hidden">
-          <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-amber-500/10 blur-xl pointer-events-none"></div>
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Apartados</span>
-            <span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
-          </div>
-          <div class="flex items-baseline justify-between mt-1 tabular-nums">
-            <span id="kpi-reserved" class="font-display text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
-            <span id="kpi-avail" class="text-[11px] font-semibold text-gray-400">100 libres</span>
-          </div>
-        </div>
-
-        <div class="glass-card bg-gradient-to-br from-yellow-500/15 via-amber-500/5 to-transparent border border-yellow-500/35 rounded-2xl p-3 relative overflow-hidden">
-          <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-yellow-400/15 blur-xl pointer-events-none"></div>
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-200/80">Ganancia</span>
-            <span class="text-[10px] text-yellow-400/90 font-bold">PROY.</span>
-          </div>
-          <div class="flex items-baseline justify-between mt-1 tabular-nums">
-            <span id="kpi-net" class="font-display text-lg sm:text-xl font-extrabold text-yellow-400">-$1,500</span>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] text-gray-300">
+            <div class="bg-white/[0.03] border border-white/5 rounded-xl px-2.5 py-2">
+              <span class="text-gray-400 block text-[10px]">Individual</span>
+              <span class="font-bold text-white">$25 USD</span>
+            </div>
+            <div class="bg-white/[0.03] border border-white/5 rounded-xl px-2.5 py-2">
+              <span class="text-gray-400 block text-[10px]">Promo Especial</span>
+              <span class="font-bold text-yellow-300">2 Tickets x $40</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Barra de Progreso hacia Mínimo 80 y Total 100 -->
-      <div class="glass-card border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between text-[11px]">
-          <span id="kpi-min-status" class="font-bold text-yellow-300 flex items-center gap-1.5">Faltan 80 para mínimo</span>
-          <span id="kpi-pct-label" class="font-bold text-emerald-400 tabular-nums">0% completado</span>
+      <!-- Panel Derecho (Cuadrícula 10x10 completa) -->
+      <div class="lg:col-span-8">
+        <div id="board-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
+          <!-- Renderizado dinámico -->
         </div>
-        <div class="relative w-full h-3 bg-gray-900/90 border border-white/5 rounded-full overflow-hidden">
-          <div id="progress-fill" class="relative h-full bg-gradient-to-r from-yellow-500 via-emerald-500 to-emerald-400 transition-all duration-500 rounded-full progress-shimmer" style="width: 0%"></div>
-          <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.9)]" style="left: 80%" title="Mínimo 80 boletos"></div>
-        </div>
-        <div class="flex items-center justify-between text-[10px] text-gray-500 font-semibold tabular-nums">
-          <span>0</span>
-          <span class="text-gray-300/80" style="margin-left: 58%;">Meta mín: 80</span>
-          <span>100</span>
-        </div>
-      </div>
-
-      <!-- Barra de Herramientas del Tablero -->
-      <div class="flex items-center justify-between gap-2 pt-0.5">
-        <div class="flex items-center gap-2.5 text-[11px] font-medium text-gray-300 bg-white/[0.03] border border-white/[0.07] px-3 py-1.5 rounded-xl">
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-emerald-500/30 border border-emerald-400 inline-block"></span> Pagado</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-amber-500/30 border border-amber-400 inline-block"></span> Apartado</span>
-          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-gray-800 border border-gray-600 inline-block"></span> Libre</span>
-        </div>
-
-        <button id="multi-btn" onclick="toggleMultiSelect()" class="px-3.5 py-2 rounded-xl bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-300 text-xs font-extrabold transition active:scale-95 flex items-center gap-1.5 shadow-sm">
-          <span>☑️</span> <span id="multi-btn-text">Selección Múltiple</span>
-        </button>
-      </div>
-
-      <!-- Barra Flotante de Selección Múltiple -->
-      <div id="multi-bar" class="hidden sticky top-[62px] z-20 bg-[#10182B]/95 backdrop-blur-xl border border-yellow-400/60 rounded-2xl p-3 shadow-2xl shadow-yellow-500/10 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-xs font-extrabold text-yellow-300" id="multi-count">0 seleccionados</div>
-          <div class="text-[11px] text-gray-300 font-mono truncate" id="multi-list"></div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="clearMultiSelect()" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-bold transition">Limpiar</button>
-          <button onclick="openBulkModal()" class="px-3.5 py-2 rounded-xl gold-gradient text-gray-950 text-xs font-black shadow-lg shadow-yellow-500/20 active:scale-95 transition">Registrar →</button>
-        </div>
-      </div>
-
-      <!-- Cuadrícula 10x10 (00 al 99) -->
-      <div id="board-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
-        <!-- Renderizado dinámico -->
       </div>
     </section>
 
     <!-- ==================== VISTA 2: PARTICIPANTES & WHATSAPP ==================== -->
     <section id="view-participantes" class="hidden space-y-3.5">
       <!-- Buscador y Filtros -->
-      <div class="glass-card border border-white/10 rounded-2xl p-3.5 space-y-3">
-        <div class="relative">
+      <div class="glass-card border border-white/10 rounded-2xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1">
           <input type="text" id="search-box" oninput="renderParticipantsList()" placeholder="Buscar por número (ej. 24), nombre o teléfono..." class="w-full bg-[#070B14] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500/70 focus:ring-1 focus:ring-yellow-500/30 transition" />
           <span class="absolute left-3 top-2.5 text-gray-400 text-xs">🔍</span>
         </div>
@@ -246,36 +271,36 @@
       </div>
 
       <!-- Lista de Tarjetas -->
-      <div id="participants-cards" class="space-y-2">
+      <div id="participants-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
         <!-- Renderizado dinámico -->
       </div>
     </section>
 
     <!-- ==================== VISTA 3: FLYER PNG (ESTADOS WHATSAPP) ==================== -->
     <section id="view-flyer" class="hidden space-y-4">
-      <div class="glass-card border border-white/10 rounded-2xl p-4 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="glass-card border border-white/10 rounded-2xl p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-5 space-y-4">
           <div>
-            <h2 class="font-display text-sm sm:text-base font-extrabold text-white">Flyer Actualizado (1080×1920 PNG)</h2>
-            <p class="text-xs text-gray-400 mt-0.5">Listo para subir a tus Estados de WhatsApp con los números vendidos tachados en vivo.</p>
+            <h2 class="font-display text-sm sm:text-lg font-extrabold text-white">Flyer Actualizado (1080×1920 PNG)</h2>
+            <p class="text-xs text-gray-400 mt-1">Listo para subir a tus Estados de WhatsApp con los números vendidos tachados en vivo.</p>
           </div>
-          <label class="flex items-center gap-2 text-xs font-semibold text-gray-200 cursor-pointer bg-white/[0.04] hover:bg-white/[0.07] px-3 py-2 rounded-xl border border-white/10 transition">
+          <label class="flex items-center gap-2 text-xs font-semibold text-gray-200 cursor-pointer bg-white/[0.04] hover:bg-white/[0.07] px-3.5 py-2.5 rounded-xl border border-white/10 transition w-fit">
             <input type="checkbox" id="flyer-show-reserved" checked onchange="drawFlyerCanvas()" class="w-4 h-4 accent-yellow-500 rounded" />
             <span>Marcar también Apartados</span>
           </label>
+
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            <button onclick="downloadFlyerPNG()" class="w-full py-3 px-4 rounded-xl gold-gradient text-gray-950 font-black text-xs sm:text-sm shadow-lg shadow-yellow-500/20 active:scale-95 transition flex items-center justify-center gap-2">
+              <span>⬇️</span> Descargar Flyer Actualizado (PNG)
+            </button>
+            <button onclick="copyWhatsAppTextList()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 active:scale-95 transition flex items-center justify-center gap-2">
+              <span>📋</span> Copiar Lista de Disponibles para WhatsApp
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="downloadFlyerPNG()" class="w-full py-3 px-4 rounded-xl gold-gradient text-gray-950 font-black text-xs sm:text-sm shadow-lg shadow-yellow-500/20 active:scale-95 transition flex items-center justify-center gap-2">
-            <span>⬇️</span> Descargar Flyer Actualizado (PNG)
-          </button>
-          <button onclick="copyWhatsAppTextList()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 active:scale-95 transition flex items-center justify-center gap-2">
-            <span>📋</span> Copiar Lista de Disponibles para WhatsApp
-          </button>
-        </div>
-
-        <div class="flex justify-center bg-[#05070E] border border-white/10 rounded-2xl p-4 shadow-inner">
-          <canvas id="flyer-canvas" width="1080" height="1920" class="w-full max-w-[330px] h-auto rounded-2xl shadow-2xl shadow-black border border-yellow-500/30"></canvas>
+        <div class="lg:col-span-7 flex justify-center bg-[#05070E] border border-white/10 rounded-2xl p-4 shadow-inner">
+          <canvas id="flyer-canvas" width="1080" height="1920" class="w-full max-w-[340px] h-auto rounded-2xl shadow-2xl shadow-black border border-yellow-500/30"></canvas>
         </div>
       </div>
     </section>
@@ -596,7 +621,7 @@
 
         return `
           <button type="button" onclick="onTicketClick('${t.numero}')"
-            class="relative aspect-square rounded-2xl border p-1.5 flex flex-col items-center justify-center gap-0.5 transition-all duration-150 active:scale-95 select-none tabular-nums ${cardCls}">
+            class="relative aspect-square lg:aspect-[1.28/1] rounded-2xl border p-1.5 flex flex-col items-center justify-center gap-0.5 transition-all duration-150 active:scale-95 select-none tabular-nums ${cardCls}">
             ${statusDot}
             <span class="font-display text-base sm:text-lg font-extrabold leading-none tracking-tight">${t.numero}</span>
             ${badgeHtml}
@@ -838,7 +863,7 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="glass-card border border-white/10 rounded-2xl p-6 text-center text-xs text-gray-400">
+          <div class="col-span-full glass-card border border-white/10 rounded-2xl p-6 text-center text-xs text-gray-400">
             No se encontraron boletos con ese filtro o búsqueda.
           </div>
         `;
