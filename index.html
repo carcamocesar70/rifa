@@ -793,8 +793,12 @@
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
-      const unitUsd = estado === 'Disponible' ? 0 : (tarifa.includes('Promo') ? 20 : 25);
-      const totalUsd = unitUsd * editingNumbers.length;
+      let totalUsd = 0;
+      if (estado !== 'Disponible') {
+        totalUsd = tarifa.includes('Promo')
+          ? (editingNumbers.length === 1 ? 40 : 20 * editingNumbers.length)
+          : 25 * editingNumbers.length;
+      }
       document.getElementById('f-total-usd').textContent = `$${totalUsd.toFixed(2)}`;
 
       const isBs = metodo === 'Pago Móvil' && estado !== 'Disponible';
