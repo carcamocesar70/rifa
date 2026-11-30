@@ -403,7 +403,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-gray-400 mb-1">Método de Pago</label>
-            <select id="f-metodo" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
+            <select id="f-metodo" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
               <option value="Pago Móvil">Pago Móvil</option>
               <option value="Efectivo">Efectivo ($ USD)</option>
               <option value="Binance USDT">Binance USDT</option>
@@ -418,12 +418,12 @@
               <span class="text-[10px] text-gray-400 block">Total USD:</span>
               <span id="f-total-usd" class="font-display text-base font-extrabold text-emerald-400 tabular-nums">$25.00</span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div id="bcv-rate-wrap" class="flex items-center gap-1.5">
               <span class="text-[10px] text-gray-400">Tasa BCV:</span>
               <input type="number" id="f-tasa-bcv" step="0.01" min="0" placeholder="0.00" oninput="onBcvRateChange(this.value)" class="w-20 bg-[#0D1322] border border-white/10 rounded-lg px-2 py-1 text-right text-xs font-bold text-gray-200 tabular-nums focus:outline-none focus:border-yellow-500/70" />
             </div>
           </div>
-          <div class="flex items-center justify-between pt-1.5 border-t border-white/10">
+          <div id="bs-amount-wrap" class="flex items-center justify-between pt-1.5 border-t border-white/10">
             <label for="f-monto-bs" class="text-[11px] font-semibold text-yellow-400">Monto Total en Bs (Editable):</label>
             <input type="number" id="f-monto-bs" step="0.01" min="0" placeholder="0.00" class="w-32 bg-[#0D1322] border border-yellow-500/40 rounded-lg px-2.5 py-1 text-right text-xs font-bold text-yellow-300 tabular-nums focus:outline-none focus:border-yellow-400" />
           </div>
@@ -792,9 +792,19 @@
     function recalcModalTotals(preserveBs = false) {
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
       const tarifa = document.getElementById('f-tarifa').value;
+      const metodo = document.getElementById('f-metodo').value;
       const unitUsd = estado === 'Disponible' ? 0 : (tarifa.includes('Promo') ? 20 : 25);
       const totalUsd = unitUsd * editingNumbers.length;
       document.getElementById('f-total-usd').textContent = `$${totalUsd.toFixed(2)}`;
+
+      const isBs = metodo === 'Pago Móvil' && estado !== 'Disponible';
+      document.getElementById('bcv-rate-wrap')?.classList.toggle('hidden', !isBs);
+      document.getElementById('bs-amount-wrap')?.classList.toggle('hidden', !isBs);
+
+      if (!isBs) {
+        document.getElementById('f-monto-bs').value = '';
+        return;
+      }
 
       const bcv = parseFloat(document.getElementById('f-tasa-bcv').value);
       if (!preserveBs && bcv > 0) {
