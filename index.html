@@ -1069,12 +1069,15 @@
         + `🎰 *Sorteo:* Jueves 24 de diciembre • Triple Gana (4:00 PM – 2 últimos dígitos sin signo)\n\n`
         + `¡Mucha suerte! 🍀🎅`;
 
-      const cleanPhone = (t.telefono || '').replace(/\D/g, '');
-      const waPhone = cleanPhone.startsWith('0') ? '58' + cleanPhone.slice(1) : cleanPhone;
+      const cleanPhone = String(t.telefono || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('0')
+        ? '58' + cleanPhone.slice(1)
+        : (cleanPhone.length === 10 && /^[24]/.test(cleanPhone) ? '58' + cleanPhone : cleanPhone);
       const url = waPhone
         ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
         : `https://wa.me/?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank');
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) window.location.href = url;
     }
 
     function sendReceiptFromModal() {
@@ -1391,15 +1394,15 @@
             const clean = estado === 'Disponible';
             return {
               numero: String(t.numero ?? i).padStart(2, '0'),
-              nombre: clean ? '' : (t.nombre || ''),
-              telefono: clean ? '' : (t.telefono || ''),
+              nombre: clean ? '' : String(t.nombre || ''),
+              telefono: clean ? '' : String(t.telefono || ''),
               estado,
-              metodo: clean ? '' : (t.metodo || ''),
-              tarifa: t.tarifa || 'Individual ($25)',
+              metodo: clean ? '' : String(t.metodo || ''),
+              tarifa: String(t.tarifa || 'Individual ($25)'),
               montoUsd: clean ? 0 : (Number(t.montoUsd) || 0),
               montoBs: clean ? 0 : (Number(t.montoBs) || 0),
-              fecha: clean ? '' : (t.fecha || ''),
-              referencia: clean ? '' : (t.referencia || '')
+              fecha: clean ? '' : String(t.fecha || ''),
+              referencia: clean ? '' : String(t.referencia || '')
             };
           });
           saveCachedTickets();
