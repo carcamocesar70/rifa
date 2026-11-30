@@ -389,7 +389,7 @@
             <input type="text" id="f-nombre" placeholder="Ej: Carlos Pérez" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-yellow-500/70 transition" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Teléfono / WhatsApp</label>
+            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Teléfono / WhatsApp *</label>
             <input type="tel" id="f-telefono" placeholder="Ej: 04141234567" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-yellow-500/70 transition" />
           </div>
         </div>
@@ -876,6 +876,19 @@
       const telefono = document.getElementById('f-telefono').value.trim();
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
+
+      if (estado !== 'Disponible') {
+        if (!nombre) {
+          showToast('Debes ingresar Nombre y Apellido', 'error');
+          document.getElementById('f-nombre')?.focus();
+          return;
+        }
+        if (!telefono) {
+          showToast('Debes ingresar Teléfono / WhatsApp', 'error');
+          document.getElementById('f-telefono')?.focus();
+          return;
+        }
+      }
 
       const needsSecondPromo = editingNumbers.length === 1 && editingWasAvailable && estado !== 'Disponible' && tarifa.includes('Promo');
       let targetNums = [...editingNumbers];
