@@ -411,6 +411,14 @@
           </div>
         </div>
 
+        <!-- Selector 2do Número para Promo 2x $40 -->
+        <div id="promo-second-wrap" class="hidden bg-yellow-500/10 border border-yellow-500/35 rounded-xl p-3 space-y-1.5">
+          <label for="f-promo-second" class="block text-[11px] font-bold text-yellow-300">🎟️ 2do Número de la Promo 2x $40 *</label>
+          <select id="f-promo-second" class="w-full bg-[#070B14] border border-yellow-500/40 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-yellow-400 transition">
+            <option value="">Selecciona el otro número...</option>
+          </select>
+        </div>
+
         <!-- Cálculo BCV y Bolívares -->
         <div class="bg-[#060911] border border-white/10 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
@@ -498,6 +506,7 @@
     let multiSelectMode = false;
     let selectedNumbers = new Set();
     let editingNumbers = [];
+    let editingWasAvailable = false;
     let currentListFilter = 'all';
 
     function loadCachedTickets() {
@@ -759,10 +768,21 @@
         : `Boletos: ${nums.map(n => '#' + n).join(', ')} (${nums.length})`;
 
       const isAvail = first.estado === 'Disponible';
+      editingWasAvailable = isAvail;
       const defaultEstado = isAvail ? 'Pagado' : first.estado;
       document.querySelectorAll('input[name="f-estado"]').forEach(r => {
         r.checked = r.value === defaultEstado;
       });
+
+      const promoSelect = document.getElementById('f-promo-second');
+      if (promoSelect) {
+        const availOpts = tickets
+          .filter(t => t.estado === 'Disponible' && t.numero !== nums[0])
+          .map(t => `<option value="${t.numero}">Boleto #${t.numero}</option>`)
+          .join('');
+        promoSelect.innerHTML = `<option value="">Selecciona el otro número...</option>${availOpts}`;
+        promoSelect.value = '';
+      }
 
       document.getElementById('f-nombre').value = isAvail ? '' : (first.nombre || '');
       document.getElementById('f-telefono').value = isAvail ? '' : (first.telefono || '');
@@ -793,6 +813,9 @@
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
+      const needsSecondPromo = editingNumbers.length === 1 && editingWasAvailable && estado !== 'Disponible' && tarifa.includes('Promo');
+      document.getElementById('promo-second-wrap')?.classList.toggle('hidden', !needsSecondPromo);
+
       let totalUsd = 0;
       if (estado !== 'Disponible') {
         totalUsd = tarifa.includes('Promo')
@@ -828,12 +851,25 @@
       const telefono = document.getElementById('f-telefono').value.trim();
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
+
+      const needsSecondPromo = editingNumbers.length === 1 && editingWasAvailable && estado !== 'Disponible' && tarifa.includes('Promo');
+      let targetNums = [...editingNumbers];
+      if (needsSecondPromo) {
+        const secondNum = document.getElementById('f-promo-second')?.value || '';
+        if (!secondNum) {
+          showToast('Selecciona el 2do número para la Promo 2x $40', 'error');
+          document.getElementById('f-promo-second')?.focus();
+          return;
+        }
+        targetNums.push(secondNum);
+      }
+
       const totalBs = parseFloat(document.getElementById('f-monto-bs').value) || 0;
-      const unitBs = editingNumbers.length > 0 ? Number((totalBs / editingNumbers.length).toFixed(2)) : 0;
+      const unitBs = targetNums.length > 0 ? Number((totalBs / targetNums.length).toFixed(2)) : 0;
       const fecha = document.getElementById('f-fecha').value.trim();
       const referencia = document.getElementById('f-referencia').value.trim();
 
-      const updates = editingNumbers.map(num => {
+      const updates = targetNums.map(num => {
         const idx = parseInt(num, 10);
         const unitUsd = estado === 'Pagado' ? (tarifa.includes('Promo') ? 20 : 25) : 0;
         const updated = estado === 'Disponible'
