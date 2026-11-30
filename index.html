@@ -87,7 +87,7 @@
 
   <!-- Header Sticky -->
   <header class="sticky top-0 z-30 bg-[#060911]/85 backdrop-blur-xl border-b border-yellow-500/15 shadow-lg shadow-black/30 px-3.5 sm:px-6 py-2.5">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
+    <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-yellow-400/20 via-amber-500/10 to-red-500/15 border border-yellow-400/30 flex items-center justify-center text-lg shadow-inner shrink-0">
           🎄
@@ -126,7 +126,7 @@
   </header>
 
   <!-- Contenido Principal -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-24 space-y-4">
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-24 space-y-4">
 
     <!-- Banner de Aviso de Permisos Google Apps Script (solo si falla la conexión externa) -->
     <div id="gas-help-banner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-2xl p-3 text-xs text-amber-200 flex items-start justify-between gap-2.5">
@@ -227,12 +227,12 @@
         </div>
 
         <!-- Info Rápida del Premio (Visible en escritorio) -->
-        <div class="hidden lg:block glass-card border border-white/10 rounded-2xl p-3.5 space-y-2 text-xs">
+        <div class="hidden lg:block glass-card border border-white/10 rounded-2xl p-3.5 space-y-2.5 text-xs">
           <div class="flex items-center justify-between">
             <span class="font-bold text-yellow-300">📱 iPhone 18 Pro Max (256 GB)</span>
             <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Nuevo y Sellado</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] text-gray-300">
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-300">
             <div class="bg-white/[0.03] border border-white/5 rounded-xl px-2.5 py-2">
               <span class="text-gray-400 block text-[10px]">Individual</span>
               <span class="font-bold text-white">$25 USD</span>
@@ -241,6 +241,25 @@
               <span class="text-gray-400 block text-[10px]">Promo Especial</span>
               <span class="font-bold text-yellow-300">2 Tickets x $40</span>
             </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button onclick="downloadFlyerPNG()" class="py-2 px-2.5 rounded-xl gold-gradient text-gray-950 font-black text-[11px] shadow active:scale-95 transition flex items-center justify-center gap-1.5">
+              <span>⬇️</span> Descargar Flyer
+            </button>
+            <button onclick="copyWhatsAppTextList()" class="py-2 px-2.5 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-bold text-[11px] active:scale-95 transition flex items-center justify-center gap-1.5">
+              <span>📋</span> Copiar Lista WA
+            </button>
+          </div>
+        </div>
+
+        <!-- Actividad Reciente (Visible en escritorio) -->
+        <div class="hidden lg:block glass-card border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Últimos Movimientos</span>
+            <button onclick="switchTab('participantes')" class="text-[11px] font-semibold text-yellow-400 hover:underline">Ver todos →</button>
+          </div>
+          <div id="recent-activity-list" class="space-y-1.5">
+            <!-- Renderizado dinámico -->
           </div>
         </div>
       </div>
@@ -538,9 +557,38 @@
     function refreshUI() {
       updateKPIs();
       renderBoardGrid();
+      renderRecentActivity();
       renderParticipantsList();
       drawFlyerCanvas();
       updateLockUI();
+    }
+
+    function renderRecentActivity() {
+      const box = document.getElementById('recent-activity-list');
+      if (!box) return;
+      const active = tickets.filter(t => t.estado !== 'Disponible').slice(-4).reverse();
+      if (active.length === 0) {
+        box.innerHTML = `<div class="text-[11px] text-gray-500 text-center py-3 bg-white/[0.02] rounded-xl border border-white/5">Aún no hay boletos pagados o apartados.</div>`;
+        return;
+      }
+      box.innerHTML = active.map(t => {
+        const isPaid = t.estado === 'Pagado';
+        const pillCls = isPaid
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 rounded-xl px-2.5 py-2 transition">
+            <button type="button" onclick="onTicketClick('${t.numero}')" class="flex items-center gap-2 min-w-0 text-left flex-1">
+              <span class="w-7 h-7 rounded-lg border ${pillCls} flex items-center justify-center font-display font-extrabold text-xs tabular-nums shrink-0">${t.numero}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-white truncate">${escapeHtml(t.nombre || 'Sin nombre')}</div>
+                <div class="text-[10px] text-gray-400 truncate">${t.estado} • ${t.metodo || 'Sin método'}</div>
+              </div>
+            </button>
+            <button type="button" onclick="sendWhatsAppReceipt('${t.numero}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 text-xs shrink-0" title="Enviar comprobante WhatsApp">📲</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function updateKPIs() {
