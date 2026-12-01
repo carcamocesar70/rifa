@@ -295,7 +295,67 @@
       </div>
     </section>
 
-    <!-- ==================== VISTA 3: FLYER PNG (ESTADOS WHATSAPP) ==================== -->
+    <!-- ==================== VISTA 3: DESGLOSE POR MÉTODO DE PAGO ==================== -->
+    <section id="view-pagos" class="hidden space-y-4">
+      <!-- Resumen Financiero -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="glass-card border border-emerald-500/25 rounded-2xl p-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Total Recaudado (Pagados)</span>
+          <div class="flex items-baseline justify-between mt-1 tabular-nums">
+            <span id="pay-total-usd" class="font-display text-2xl font-extrabold text-emerald-400">$0</span>
+            <span id="pay-total-bs" class="text-xs font-bold text-yellow-300">Bs. 0.00</span>
+          </div>
+          <p id="pay-total-count" class="text-[11px] text-gray-400 mt-1">0 boletos pagados</p>
+        </div>
+
+        <div class="glass-card border border-amber-500/25 rounded-2xl p-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Por Cobrar (Apartados)</span>
+          <div class="flex items-baseline justify-between mt-1 tabular-nums">
+            <span id="pay-reserved-usd" class="font-display text-2xl font-extrabold text-amber-400">$0</span>
+            <span id="pay-reserved-count" class="text-xs font-semibold text-amber-200">0 boletos</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-1">Pendientes por confirmar pago</p>
+        </div>
+
+        <div class="glass-card border border-yellow-500/30 rounded-2xl p-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-200/80">Balance Neto vs Premio</span>
+          <div class="flex items-baseline justify-between mt-1 tabular-nums">
+            <span id="pay-net-usd" class="font-display text-2xl font-extrabold text-yellow-400">-$1,500</span>
+            <span class="text-[11px] text-gray-400">Base: $1,500</span>
+          </div>
+          <p class="text-[11px] text-gray-400 mt-1">Ganancia proyectada actual</p>
+        </div>
+      </div>
+
+      <!-- Tarjetas por Método de Pago -->
+      <div class="glass-card border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-sm sm:text-base font-extrabold text-white">Desglose por Método de Pago</h2>
+          <span class="text-[11px] text-gray-400">Solo boletos pagados</span>
+        </div>
+        <div id="payments-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- Detalle de Movimientos Pagados -->
+      <div class="glass-card border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-display text-sm font-extrabold text-white">Detalle de Ingresos</h3>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="setPayMethodFilter('all')" id="pm-all" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500 text-gray-950 whitespace-nowrap transition">Todos</button>
+            <button onclick="setPayMethodFilter('Pago Móvil')" id="pm-Pago Móvil" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">📱 Pago Móvil</button>
+            <button onclick="setPayMethodFilter('Efectivo')" id="pm-Efectivo" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">💵 Efectivo</button>
+            <button onclick="setPayMethodFilter('Binance USDT')" id="pm-Binance USDT" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">🟡 Binance USDT</button>
+          </div>
+        </div>
+        <div id="payments-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 4: FLYER PNG (ESTADOS WHATSAPP) ==================== -->
     <section id="view-flyer" class="hidden space-y-4">
       <div class="glass-card border border-white/10 rounded-2xl p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div class="lg:col-span-5 space-y-4">
@@ -328,16 +388,20 @@
 
   <!-- Navegación Inferior Fija (Estilo App iPhone) -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#070B14]/90 backdrop-blur-2xl border-t border-white/10 px-2 pt-1.5 pb-2 shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
-    <div class="max-w-3xl mx-auto grid grid-cols-3 gap-1.5">
-      <button onclick="switchTab('tablero')" id="nav-tablero" class="nav-tab py-2 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-yellow-500/15 border border-yellow-500/25 text-yellow-400 font-extrabold text-[11px] transition">
+    <div class="max-w-4xl mx-auto grid grid-cols-4 gap-1.5">
+      <button onclick="switchTab('tablero')" id="nav-tablero" class="nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-yellow-500/15 border border-yellow-500/25 text-yellow-400 font-extrabold text-[10px] sm:text-[11px] transition">
         <span class="text-base leading-none">🎟️</span>
-        <span>Tablero (00–99)</span>
+        <span>Tablero</span>
       </button>
-      <button onclick="switchTab('participantes')" id="nav-participantes" class="nav-tab py-2 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white font-semibold text-[11px] transition">
+      <button onclick="switchTab('participantes')" id="nav-participantes" class="nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white border border-transparent font-semibold text-[10px] sm:text-[11px] transition">
         <span class="text-base leading-none">📲</span>
-        <span>Participantes & WA</span>
+        <span>Participantes</span>
       </button>
-      <button onclick="switchTab('flyer')" id="nav-flyer" class="nav-tab py-2 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white font-semibold text-[11px] transition">
+      <button onclick="switchTab('pagos')" id="nav-pagos" class="nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white border border-transparent font-semibold text-[10px] sm:text-[11px] transition">
+        <span class="text-base leading-none">💰</span>
+        <span>Pagos</span>
+      </button>
+      <button onclick="switchTab('flyer')" id="nav-flyer" class="nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white border border-transparent font-semibold text-[10px] sm:text-[11px] transition">
         <span class="text-base leading-none">🖼️</span>
         <span>Flyer PNG</span>
       </button>
@@ -568,6 +632,7 @@
       renderBoardGrid();
       renderRecentActivity();
       renderParticipantsList();
+      renderPaymentsView();
       drawFlyerCanvas();
       updateLockUI();
     }
@@ -968,18 +1033,162 @@
     }
 
     // ==================== NAVEGACIÓN, PARTICIPANTES Y WHATSAPP ====================
+    let currentPayMethodFilter = 'all';
+
     function switchTab(tab) {
-      ['tablero', 'participantes', 'flyer'].forEach(t => {
+      ['tablero', 'participantes', 'pagos', 'flyer'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const navBtn = document.getElementById(`nav-${t}`);
         if (t === tab) {
-          navBtn.className = 'nav-tab py-2 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-yellow-500/15 border border-yellow-500/25 text-yellow-400 font-extrabold text-[11px] transition';
+          navBtn.className = 'nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-yellow-500/15 border border-yellow-500/25 text-yellow-400 font-extrabold text-[10px] sm:text-[11px] transition';
         } else {
-          navBtn.className = 'nav-tab py-2 px-2 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white border border-transparent font-semibold text-[11px] transition';
+          navBtn.className = 'nav-tab py-2 px-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-400 hover:text-white border border-transparent font-semibold text-[10px] sm:text-[11px] transition';
         }
       });
       if (tab === 'flyer') drawFlyerCanvas();
       if (tab === 'participantes') renderParticipantsList();
+      if (tab === 'pagos') renderPaymentsView();
+    }
+
+    function setPayMethodFilter(method) {
+      currentPayMethodFilter = method;
+      document.querySelectorAll('.pm-btn').forEach(btn => {
+        btn.className = 'pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition';
+      });
+      const active = document.getElementById(`pm-${method}`);
+      if (active) active.className = 'pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500 text-gray-950 whitespace-nowrap transition shadow-sm shadow-yellow-500/25';
+      renderPaymentsView();
+    }
+
+    function normalizePayMethod(m) {
+      const val = String(m || '').trim();
+      if (!val) return 'Sin especificar';
+      if (val === 'Pago Móvil BCV') return 'Pago Móvil';
+      return val;
+    }
+
+    function renderPaymentsView() {
+      const breakdownEl = document.getElementById('payments-breakdown');
+      const listEl = document.getElementById('payments-list');
+      if (!breakdownEl || !listEl) return;
+
+      const paidTickets = tickets.filter(t => t.estado === 'Pagado');
+      const reservedTickets = tickets.filter(t => t.estado === 'Apartado');
+
+      const getUnitUsd = t => Number(t.montoUsd) > 0
+        ? Number(t.montoUsd)
+        : (String(t.tarifa).includes('Promo') ? 20 : 25);
+
+      let totalPaidUsd = 0;
+      let totalPaidBs = 0;
+      let totalReservedUsd = 0;
+
+      const byMethod = {
+        'Pago Móvil': { icon: '📱', color: 'emerald', usd: 0, bs: 0, count: 0, reservedCount: 0 },
+        'Efectivo': { icon: '💵', color: 'sky', usd: 0, bs: 0, count: 0, reservedCount: 0 },
+        'Binance USDT': { icon: '🟡', color: 'yellow', usd: 0, bs: 0, count: 0, reservedCount: 0 }
+      };
+
+      paidTickets.forEach(t => {
+        const usd = getUnitUsd(t);
+        const bs = Number(t.montoBs) || 0;
+        const m = normalizePayMethod(t.metodo);
+        totalPaidUsd += usd;
+        totalPaidBs += bs;
+        if (!byMethod[m]) {
+          byMethod[m] = { icon: '💳', color: 'purple', usd: 0, bs: 0, count: 0, reservedCount: 0 };
+        }
+        byMethod[m].usd += usd;
+        byMethod[m].bs += bs;
+        byMethod[m].count += 1;
+      });
+
+      reservedTickets.forEach(t => {
+        totalReservedUsd += (String(t.tarifa).includes('Promo') ? 20 : 25);
+        const m = normalizePayMethod(t.metodo);
+        if (byMethod[m]) byMethod[m].reservedCount += 1;
+      });
+
+      const netUsd = totalPaidUsd - PRIZE_ESTIMATED_COST;
+
+      const elTotUsd = document.getElementById('pay-total-usd');
+      const elTotBs = document.getElementById('pay-total-bs');
+      const elTotCnt = document.getElementById('pay-total-count');
+      const elResUsd = document.getElementById('pay-reserved-usd');
+      const elResCnt = document.getElementById('pay-reserved-count');
+      const elNet = document.getElementById('pay-net-usd');
+
+      if (elTotUsd) elTotUsd.textContent = `$${totalPaidUsd.toLocaleString('en-US')}`;
+      if (elTotBs) elTotBs.textContent = `Bs. ${totalPaidBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (elTotCnt) elTotCnt.textContent = `${paidTickets.length} boleto(s) pagado(s)`;
+      if (elResUsd) elResUsd.textContent = `$${totalReservedUsd.toLocaleString('en-US')}`;
+      if (elResCnt) elResCnt.textContent = `${reservedTickets.length} boleto(s)`;
+      if (elNet) {
+        elNet.textContent = netUsd >= 0 ? `+$${netUsd.toLocaleString('en-US')}` : `-$${Math.abs(netUsd).toLocaleString('en-US')}`;
+        elNet.className = `font-display text-2xl font-extrabold ${netUsd >= 0 ? 'text-emerald-400' : 'text-yellow-400'}`;
+      }
+
+      breakdownEl.innerHTML = Object.entries(byMethod).map(([name, info]) => {
+        const pct = totalPaidUsd > 0 ? Math.round((info.usd / totalPaidUsd) * 100) : 0;
+        const barColor = name === 'Pago Móvil'
+          ? 'bg-emerald-400'
+          : name === 'Efectivo'
+          ? 'bg-sky-400'
+          : 'bg-yellow-400';
+
+        return `
+          <div class="bg-[#080C18] border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${info.icon}</span>
+                <div>
+                  <div class="text-xs font-extrabold text-white">${escapeHtml(name)}</div>
+                  <div class="text-[10px] text-gray-400">${info.count} pagado(s)${info.reservedCount ? ` • ${info.reservedCount} apartado(s)` : ''}</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold text-gray-300 tabular-nums">${pct}%</span>
+            </div>
+            <div class="flex items-baseline justify-between tabular-nums">
+              <span class="font-display text-xl font-extrabold text-emerald-400">$${info.usd.toLocaleString('en-US')}</span>
+              ${info.bs > 0 ? `<span class="text-xs font-bold text-yellow-300">Bs. ${info.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>` : '<span class="text-[11px] text-gray-500">En divisas / USDT</span>'}
+            </div>
+            <div class="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const filteredPaid = paidTickets.filter(t => {
+        if (currentPayMethodFilter === 'all') return true;
+        return normalizePayMethod(t.metodo) === currentPayMethodFilter;
+      });
+
+      if (filteredPaid.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full text-center text-xs text-gray-500 py-6 bg-white/[0.02] rounded-xl border border-white/5">No hay ingresos pagados registrados para este filtro.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredPaid.map(t => {
+        const usd = getUnitUsd(t);
+        const bs = Number(t.montoBs) || 0;
+        const m = normalizePayMethod(t.metodo);
+        return `
+          <div class="bg-[#080C18] border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <button type="button" onclick="onTicketClick('${t.numero}')" class="flex items-center gap-2.5 min-w-0 text-left flex-1">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-display font-extrabold text-xs flex items-center justify-center tabular-nums shrink-0">${t.numero}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(t.nombre || 'Sin nombre')}</div>
+                <div class="text-[10px] text-gray-400 truncate">${escapeHtml(m)}${t.fecha ? ' • ' + escapeHtml(t.fecha) : ''}</div>
+              </div>
+            </button>
+            <div class="text-right tabular-nums shrink-0">
+              <div class="text-xs font-extrabold text-emerald-400">$${usd}</div>
+              ${bs > 0 ? `<div class="text-[10px] text-yellow-300">Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function setListFilter(filter) {
