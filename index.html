@@ -1378,8 +1378,21 @@
     }
 
     // ==================== CONEXIÓN DIRECTA CON GOOGLE SHEETS ====================
-    async function fetchTicketsFromSheets(manual = false) {
-      setSyncState('syncing', 'Sincronizando...');
+    const AUTO_SYNC_INTERVAL_MS = 15000;
+    let isSyncingNow = false;
+
+    function canAutoSync() {
+      if (document.visibilityState !== 'visible') return false;
+      const editOpen = !document.getElementById('edit-modal')?.classList.contains('hidden');
+      const pinOpen = !document.getElementById('pin-modal')?.classList.contains('hidden');
+      if (editOpen || pinOpen || selectedNumbers.size > 0) return false;
+      return true;
+    }
+
+    async function fetchTicketsFromSheets(manual = false, silent = false) {
+      if (isSyncingNow) return;
+      isSyncingNow = true;
+      if (!silent) setSyncState('syncing', 'Sincronizando...');
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`, {
           method: 'GET',
@@ -1388,7 +1401,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.tickets) && data.tickets.length === 100) {
-          tickets = data.tickets.map((t, i) => {
+          const nextTickets = data.tickets.map((t, i) => {
             const rawEstado = String(t.estado || 'Disponible');
             const estado = (rawEstado === 'Pagado' || rawEstado === 'Apartado') ? rawEstado : 'Disponible';
             const clean = estado === 'Disponible';
@@ -1405,8 +1418,11 @@
               referencia: clean ? '' : String(t.referencia || '')
             };
           });
-          saveCachedTickets();
-          refreshUI();
+          if (JSON.stringify(nextTickets) !== JSON.stringify(tickets)) {
+            tickets = nextTickets;
+            saveCachedTickets();
+            refreshUI();
+          }
           document.getElementById('gas-help-banner')?.classList.add('hidden');
           setSyncState('connected', 'Conectado');
           if (manual) showToast('✅ Datos sincronizados con Google Sheets');
@@ -1414,18 +1430,30 @@
         }
         throw new Error('Formato inesperado');
       } catch (err) {
-        setSyncState('offline', 'Modo Local');
-        document.getElementById('gas-help-banner')?.classList.remove('hidden');
+        if (!silent) {
+          setSyncState('offline', 'Modo Local');
+          document.getElementById('gas-help-banner')?.classList.remove('hidden');
+        }
         if (manual) {
           showToast('Sin acceso a Google Sheets. Verifica permisos "Cualquier usuario" en Apps Script.', 'error');
         }
+      } finally {
+        isSyncingNow = false;
       }
     }
 
     // Renderizar de inmediato al cargar y luego sincronizar en segundo plano
     window.addEventListener('DOMContentLoaded', () => {
       refreshUI();
-      fetchTicketsFromSheets(false);
+      fetchTicketsFromSheets(false, false);
+
+      setInterval(() => {
+        if (canAutoSync()) fetchTicketsFromSheets(false, true);
+      }, AUTO_SYNC_INTERVAL_MS);
+
+      document.addEventListener('visibilitychange', () => {
+        if (canAutoSync()) fetchTicketsFromSheets(false, true);
+      });
     });
   </script>
 </body>
