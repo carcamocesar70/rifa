@@ -1084,9 +1084,9 @@
       let totalReservedUsd = 0;
 
       const byMethod = {
-        'Pago Móvil': { icon: '📱', color: 'emerald', usd: 0, bs: 0, count: 0, reservedCount: 0 },
-        'Efectivo': { icon: '💵', color: 'sky', usd: 0, bs: 0, count: 0, reservedCount: 0 },
-        'Binance USDT': { icon: '🟡', color: 'yellow', usd: 0, bs: 0, count: 0, reservedCount: 0 }
+        'Pago Móvil': { icon: '📱', color: 'emerald', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] },
+        'Efectivo': { icon: '💵', color: 'sky', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] },
+        'Binance USDT': { icon: '🟡', color: 'yellow', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] }
       };
 
       paidTickets.forEach(t => {
@@ -1096,11 +1096,12 @@
         totalPaidUsd += usd;
         totalPaidBs += bs;
         if (!byMethod[m]) {
-          byMethod[m] = { icon: '💳', color: 'purple', usd: 0, bs: 0, count: 0, reservedCount: 0 };
+          byMethod[m] = { icon: '💳', color: 'purple', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] };
         }
         byMethod[m].usd += usd;
         byMethod[m].bs += bs;
         byMethod[m].count += 1;
+        byMethod[m].payers.push({ numero: t.numero, nombre: t.nombre || 'Sin nombre', usd, bs });
       });
 
       reservedTickets.forEach(t => {
@@ -1154,6 +1155,20 @@
             </div>
             <div class="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
               <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="pt-2 border-t border-white/10 space-y-1 max-h-56 overflow-y-auto no-scrollbar">
+              ${info.payers.length === 0
+                ? '<div class="text-[11px] text-gray-500 text-center py-2">Sin pagos aún</div>'
+                : info.payers.map(p => `
+                    <button type="button" onclick="onTicketClick('${p.numero}')" class="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.07] text-left transition">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded tabular-nums shrink-0">#${p.numero}</span>
+                        <span class="text-[11px] font-semibold text-gray-200 truncate">${escapeHtml(p.nombre)}</span>
+                      </div>
+                      <span class="text-[11px] font-bold text-emerald-400 tabular-nums shrink-0">$${p.usd}${p.bs > 0 ? ` <span class="text-[10px] text-yellow-300">(Bs.${p.bs.toLocaleString('es-VE', { maximumFractionDigits: 0 })})</span>` : ''}</span>
+                    </button>
+                  `).join('')
+              }
             </div>
           </div>
         `;
