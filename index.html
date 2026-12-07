@@ -461,8 +461,9 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Tarifa Aplicada</label>
+            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Tarifa Aplicada *</label>
             <select id="f-tarifa" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
+              <option value="">Selecciona tarifa...</option>
               <option value="Individual ($25)">Individual ($25)</option>
               <option value="Promo 2x $40 ($20 c/u)">Promo 2x $40 ($20 c/u)</option>
             </select>
@@ -861,7 +862,7 @@
       document.getElementById('f-telefono').value = isAvail ? '' : (first.telefono || '');
       const autoTarifa = nums.length >= 2 && nums.length % 2 === 0
         ? 'Promo 2x $40 ($20 c/u)'
-        : (first.tarifa || 'Individual ($25)');
+        : (isAvail ? '' : (first.tarifa || ''));
       document.getElementById('f-tarifa').value = autoTarifa;
       const savedMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
       document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : '';
@@ -914,7 +915,7 @@
       document.getElementById('promo-second-wrap')?.classList.toggle('hidden', !needsSecondPromo);
 
       let totalUsd = 0;
-      if (estado !== 'Disponible') {
+      if (estado !== 'Disponible' && tarifa) {
         totalUsd = tarifa.includes('Promo')
           ? (editingNumbers.length === 1 ? 40 : 20 * editingNumbers.length)
           : 25 * editingNumbers.length;
@@ -958,6 +959,11 @@
         if (!telefono) {
           showToast('Debes ingresar Teléfono / WhatsApp', 'error');
           document.getElementById('f-telefono')?.focus();
+          return;
+        }
+        if (!tarifa) {
+          showToast('Debes seleccionar una Tarifa Aplicada', 'error');
+          document.getElementById('f-tarifa')?.focus();
           return;
         }
         if (!metodo) {
