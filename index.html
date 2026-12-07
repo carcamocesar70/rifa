@@ -190,9 +190,10 @@
             <span id="kpi-min-status" class="font-bold text-yellow-300 flex items-center gap-1.5">Faltan 80 para mínimo</span>
             <span id="kpi-pct-label" class="font-bold text-emerald-400 tabular-nums">0% completado</span>
           </div>
-          <div class="relative w-full h-3 bg-gray-900/90 border border-white/5 rounded-full overflow-hidden">
-            <div id="progress-fill" class="relative h-full bg-gradient-to-r from-yellow-500 via-emerald-500 to-emerald-400 transition-all duration-500 rounded-full progress-shimmer" style="width: 0%"></div>
-            <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.9)]" style="left: 80%" title="Mínimo 80 boletos"></div>
+          <div class="relative w-full h-3 bg-gray-900/90 border border-white/5 rounded-full overflow-hidden flex">
+            <div id="progress-fill" class="relative h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500 progress-shimmer" style="width: 0%" title="Pagados"></div>
+            <div id="progress-fill-reserved" class="relative h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-500" style="width: 0%" title="Apartados"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.9)] z-10" style="left: 80%" title="Mínimo 80 boletos"></div>
           </div>
           <div class="flex items-center justify-between text-[10px] text-gray-500 font-semibold tabular-nums">
             <span>0</span>
@@ -686,8 +687,11 @@
       });
 
       const netProy = paidUsd - PRIZE_ESTIMATED_COST;
-      const faltanMin = Math.max(0, MIN_TICKETS_TARGET - paidCount);
-      const pct = Math.round((paidCount / 100) * 100);
+      const totalTaken = paidCount + reservedCount;
+      const faltanMin = Math.max(0, MIN_TICKETS_TARGET - totalTaken);
+      const pctPaid = Math.round((paidCount / 100) * 100);
+      const pctRes = Math.round((reservedCount / 100) * 100);
+      const pctTotal = pctPaid + pctRes;
 
       const elPaid = document.getElementById('kpi-paid');
       const elPaidUsd = document.getElementById('kpi-paid-usd');
@@ -697,6 +701,7 @@
       const elMin = document.getElementById('kpi-min-status');
       const elPct = document.getElementById('kpi-pct-label');
       const elBar = document.getElementById('progress-fill');
+      const elBarRes = document.getElementById('progress-fill-reserved');
 
       if (elPaid) elPaid.innerHTML = `${paidCount}<span class="text-xs text-gray-500 font-semibold">/100</span>`;
       if (elPaidUsd) elPaidUsd.textContent = `$${paidUsd.toLocaleString('en-US')}`;
@@ -713,8 +718,9 @@
           ? '✅ ¡Meta mínima de 80 alcanzada!'
           : `Faltan ${faltanMin} para mínimo (80)`;
       }
-      if (elPct) elPct.textContent = `${pct}% completado`;
-      if (elBar) elBar.style.width = `${pct}%`;
+      if (elPct) elPct.innerHTML = `<span class="text-white">${pctTotal}%</span> <span class="text-gray-400 font-semibold">(${pctPaid}%</span><span class="text-emerald-400">●</span> <span class="text-gray-400 font-semibold">+ ${pctRes}%</span><span class="text-amber-400">●</span><span class="text-gray-400 font-semibold">)</span>`;
+      if (elBar) elBar.style.width = `${pctPaid}%`;
+      if (elBarRes) elBarRes.style.width = `${pctRes}%`;
     }
 
     function renderBoardGrid() {
