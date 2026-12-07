@@ -468,8 +468,9 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Método de Pago</label>
+            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Método de Pago *</label>
             <select id="f-metodo" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
+              <option value="">Selecciona método...</option>
               <option value="Pago Móvil">Pago Móvil</option>
               <option value="Efectivo">Efectivo ($ USD)</option>
               <option value="Binance USDT">Binance USDT</option>
@@ -863,7 +864,7 @@
         : (first.tarifa || 'Individual ($25)');
       document.getElementById('f-tarifa').value = autoTarifa;
       const savedMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
-      document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : 'Pago Móvil';
+      document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : '';
 
       const savedBcv = localStorage.getItem(BCV_STORAGE_KEY) || '';
       document.getElementById('f-tasa-bcv').value = savedBcv;
@@ -957,6 +958,11 @@
         if (!telefono) {
           showToast('Debes ingresar Teléfono / WhatsApp', 'error');
           document.getElementById('f-telefono')?.focus();
+          return;
+        }
+        if (!metodo) {
+          showToast('Debes seleccionar un Método de Pago', 'error');
+          document.getElementById('f-metodo')?.focus();
           return;
         }
       }
