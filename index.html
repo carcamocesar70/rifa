@@ -439,10 +439,10 @@
       <form id="ticket-form" onsubmit="handleSaveTickets(event)" class="space-y-3 text-xs">
         <!-- Estado -->
         <div>
-          <label class="block text-[11px] font-bold text-gray-400 mb-1.5">Estado del Boleto</label>
+          <label class="block text-[11px] font-bold text-gray-400 mb-1.5">Estado del Boleto *</label>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="cursor-pointer">
-              <input type="radio" name="f-estado" value="Pagado" onchange="recalcModalTotals()" class="peer sr-only" checked />
+              <input type="radio" name="f-estado" value="Pagado" onchange="recalcModalTotals()" class="peer sr-only" />
               <div class="py-2.5 rounded-xl border border-white/10 bg-[#070B14] text-center font-bold text-gray-400 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-300 transition">
                 ✅ Pagado
               </div>
@@ -1059,9 +1059,9 @@
       editingWasAvailable = isAvail;
       editingLinkedPeers = (nums.length === 1 && !isAvail) ? findPromoPeers(first) : [];
 
-      const defaultEstado = isAvail ? 'Pagado' : first.estado;
+      const defaultEstado = isAvail ? '' : first.estado;
       document.querySelectorAll('input[name="f-estado"]').forEach(r => {
-        r.checked = r.value === defaultEstado;
+        r.checked = Boolean(defaultEstado) && r.value === defaultEstado;
       });
 
       populatePromoSecondSelect(nums[0], first);
@@ -1108,7 +1108,7 @@
     }
 
     function recalcModalTotals() {
-      const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
+      const estado = document.querySelector('input[name="f-estado"]:checked')?.value || '';
       const isGifted = estado === 'Regalado';
       const isFreeState = estado === 'Disponible' || isGifted;
       const tarifa = document.getElementById('f-tarifa').value;
@@ -1177,13 +1177,18 @@
 
     async function handleSaveTickets(e) {
       e.preventDefault();
-      const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
+      const estado = document.querySelector('input[name="f-estado"]:checked')?.value || '';
       const isGifted = estado === 'Regalado';
       const isFreeState = estado === 'Disponible' || isGifted;
       const nombre = document.getElementById('f-nombre').value.trim();
       const telefono = document.getElementById('f-telefono').value.trim();
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
+
+      if (!estado) {
+        showToast('Debes seleccionar un Estado del Boleto', 'error');
+        return;
+      }
 
       if (estado !== 'Disponible') {
         if (!nombre) {
