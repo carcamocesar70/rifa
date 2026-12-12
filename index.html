@@ -146,7 +146,7 @@
       <div class="lg:col-span-4 lg:sticky lg:top-[74px] space-y-3.5">
 
         <!-- KPIs Compactos en Vivo -->
-        <div class="grid grid-cols-3 lg:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
           <div class="glass-card border border-emerald-500/25 rounded-2xl p-3 relative overflow-hidden">
             <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-emerald-500/10 blur-xl pointer-events-none"></div>
             <div class="flex items-center justify-between">
@@ -171,15 +171,27 @@
             </div>
           </div>
 
-          <div class="glass-card lg:col-span-2 bg-gradient-to-br from-yellow-500/15 via-amber-500/5 to-transparent border border-yellow-500/35 rounded-2xl p-3 relative overflow-hidden">
+          <div class="glass-card border border-purple-500/25 rounded-2xl p-3 relative overflow-hidden">
+            <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-purple-500/10 blur-xl pointer-events-none"></div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Regalados</span>
+              <span class="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.8)]"></span>
+            </div>
+            <div class="flex items-baseline justify-between mt-1 tabular-nums">
+              <span id="kpi-gifted" class="font-display text-xl sm:text-2xl font-extrabold text-purple-400">0</span>
+              <span class="text-[11px] font-semibold text-purple-300/80">Cortesía</span>
+            </div>
+          </div>
+
+          <div class="glass-card bg-gradient-to-br from-yellow-500/15 via-amber-500/5 to-transparent border border-yellow-500/35 rounded-2xl p-3 relative overflow-hidden">
             <div class="absolute -right-3 -top-3 w-12 h-12 rounded-full bg-yellow-400/15 blur-xl pointer-events-none"></div>
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-200/80">Ganancia Proyectada</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-200/80">Ganancia Proy.</span>
               <span class="text-[10px] text-yellow-400/90 font-bold">PROY.</span>
             </div>
             <div class="flex items-baseline justify-between mt-1 tabular-nums">
               <span id="kpi-net" class="font-display text-lg sm:text-2xl font-extrabold text-yellow-400">-$1,500</span>
-              <span class="hidden lg:inline text-[11px] text-gray-400">Base premio: $1,500</span>
+              <span class="hidden sm:inline text-[10px] text-gray-400">Base: $1,500</span>
             </div>
           </div>
         </div>
@@ -193,6 +205,7 @@
           <div class="relative w-full h-3 bg-gray-900/90 border border-white/5 rounded-full overflow-hidden flex">
             <div id="progress-fill" class="relative h-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500 progress-shimmer" style="width: 0%" title="Pagados"></div>
             <div id="progress-fill-reserved" class="relative h-full bg-gradient-to-r from-amber-500 to-yellow-400 transition-all duration-500" style="width: 0%" title="Apartados"></div>
+            <div id="progress-fill-gifted" class="relative h-full bg-gradient-to-r from-purple-600 to-fuchsia-400 transition-all duration-500" style="width: 0%" title="Regalados"></div>
             <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-[0_0_8px_rgba(255,255,255,0.9)] z-10" style="left: 80%" title="Mínimo 80 boletos"></div>
           </div>
           <div class="flex items-center justify-between text-[10px] text-gray-500 font-semibold tabular-nums">
@@ -204,9 +217,10 @@
 
         <!-- Barra de Herramientas del Tablero -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div class="flex items-center gap-2.5 text-[11px] font-medium text-gray-300 bg-white/[0.03] border border-white/[0.07] px-3 py-1.5 rounded-xl">
+          <div class="flex flex-wrap items-center gap-2.5 text-[11px] font-medium text-gray-300 bg-white/[0.03] border border-white/[0.07] px-3 py-1.5 rounded-xl">
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-emerald-500/30 border border-emerald-400 inline-block"></span> Pagado</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-amber-500/30 border border-amber-400 inline-block"></span> Apartado</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-purple-500/30 border border-purple-400 inline-block"></span> Regalado</span>
             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-md bg-gray-800 border border-gray-600 inline-block"></span> Libre</span>
           </div>
 
@@ -286,6 +300,7 @@
           <button onclick="setListFilter('all')" id="lf-all" class="lf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500 text-gray-950 whitespace-nowrap transition">Todos (100)</button>
           <button onclick="setListFilter('Pagado')" id="lf-Pagado" class="lf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">✅ Pagados</button>
           <button onclick="setListFilter('Apartado')" id="lf-Apartado" class="lf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">🟡 Apartados</button>
+          <button onclick="setListFilter('Regalado')" id="lf-Regalado" class="lf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">🎁 Regalados</button>
           <button onclick="setListFilter('Disponible')" id="lf-Disponible" class="lf-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">🟢 Disponibles</button>
         </div>
       </div>
@@ -426,7 +441,7 @@
         <!-- Estado -->
         <div>
           <label class="block text-[11px] font-bold text-gray-400 mb-1.5">Estado del Boleto</label>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="f-estado" value="Pagado" onchange="recalcModalTotals()" class="peer sr-only" checked />
               <div class="py-2.5 rounded-xl border border-white/10 bg-[#070B14] text-center font-bold text-gray-400 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-300 transition">
@@ -437,6 +452,12 @@
               <input type="radio" name="f-estado" value="Apartado" onchange="recalcModalTotals()" class="peer sr-only" />
               <div class="py-2.5 rounded-xl border border-white/10 bg-[#070B14] text-center font-bold text-gray-400 peer-checked:border-amber-400 peer-checked:bg-amber-500/20 peer-checked:text-amber-300 transition">
                 🟡 Apartado
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="f-estado" value="Regalado" onchange="recalcModalTotals()" class="peer sr-only" />
+              <div class="py-2.5 rounded-xl border border-white/10 bg-[#070B14] text-center font-bold text-gray-400 peer-checked:border-purple-400 peer-checked:bg-purple-500/20 peer-checked:text-purple-300 transition">
+                🎁 Regalado
               </div>
             </label>
             <label class="cursor-pointer">
@@ -454,12 +475,18 @@
             <input type="text" id="f-nombre" placeholder="Ej: Carlos Pérez" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-yellow-500/70 transition" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-gray-400 mb-1">Teléfono / WhatsApp *</label>
+            <label id="f-telefono-label" class="block text-[11px] font-semibold text-gray-400 mb-1">Teléfono / WhatsApp *</label>
             <input type="tel" id="f-telefono" placeholder="Ej: 04141234567" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-yellow-500/70 transition" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <!-- Aviso de Boleto Regalado / Cortesía -->
+        <div id="gifted-info-wrap" class="hidden bg-purple-500/10 border border-purple-500/35 rounded-xl p-3 space-y-1">
+          <div class="text-[11px] font-bold text-purple-300">🎁 Boleto Regalado / Cortesía</div>
+          <p class="text-[11px] text-purple-100/85 leading-snug">Quedará registrado sin cobro ($0 USD) y no se sumará a los ingresos ni a los boletos por cobrar.</p>
+        </div>
+
+        <div id="tarifa-metodo-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-semibold text-gray-400 mb-1">Tarifa Aplicada *</label>
             <select id="f-tarifa" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
@@ -479,16 +506,23 @@
           </div>
         </div>
 
+        <!-- Aviso de Promo 2x $40 ya vinculada -->
+        <div id="promo-linked-wrap" class="hidden bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-3 space-y-1">
+          <div id="promo-linked-title" class="text-[11px] font-bold text-emerald-300">🔗 Promo 2x $40 vinculada</div>
+          <p id="promo-linked-desc" class="text-[11px] text-emerald-100/85 leading-snug"></p>
+        </div>
+
         <!-- Selector 2do Número para Promo 2x $40 -->
         <div id="promo-second-wrap" class="hidden bg-yellow-500/10 border border-yellow-500/35 rounded-xl p-3 space-y-1.5">
           <label for="f-promo-second" class="block text-[11px] font-bold text-yellow-300">🎟️ 2do Número de la Promo 2x $40 *</label>
-          <select id="f-promo-second" class="w-full bg-[#070B14] border border-yellow-500/40 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-yellow-400 transition">
+          <select id="f-promo-second" onchange="recalcModalTotals(true)" class="w-full bg-[#070B14] border border-yellow-500/40 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-yellow-400 transition">
             <option value="">Selecciona el otro número...</option>
           </select>
+          <p id="promo-second-help" class="text-[10px] text-yellow-200/80 leading-snug"></p>
         </div>
 
         <!-- Cálculo BCV y Bolívares -->
-        <div class="bg-[#060911] border border-white/10 rounded-xl p-3 space-y-2">
+        <div id="calc-box" class="bg-[#060911] border border-white/10 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-[10px] text-gray-400 block">Total USD:</span>
@@ -575,6 +609,7 @@
     let selectedNumbers = new Set();
     let editingNumbers = [];
     let editingWasAvailable = false;
+    let editingLinkedPeers = [];
     let currentListFilter = 'all';
 
     function loadCachedTickets() {
@@ -650,16 +685,20 @@
       }
       box.innerHTML = active.map(t => {
         const isPaid = t.estado === 'Pagado';
+        const isGifted = t.estado === 'Regalado';
         const pillCls = isPaid
           ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+          : isGifted
+          ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
           : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        const subText = isGifted ? '🎁 Regalado • Cortesía' : `${t.estado} • ${t.metodo || 'Sin método'}`;
         return `
           <div class="flex items-center justify-between gap-2 bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 rounded-xl px-2.5 py-2 transition">
             <button type="button" onclick="onTicketClick('${t.numero}')" class="flex items-center gap-2 min-w-0 text-left flex-1">
               <span class="w-7 h-7 rounded-lg border ${pillCls} flex items-center justify-center font-display font-extrabold text-xs tabular-nums shrink-0">${t.numero}</span>
               <div class="min-w-0">
                 <div class="text-xs font-semibold text-white truncate">${escapeHtml(t.nombre || 'Sin nombre')}</div>
-                <div class="text-[10px] text-gray-400 truncate">${t.estado} • ${t.metodo || 'Sin método'}</div>
+                <div class="text-[10px] text-gray-400 truncate">${subText}</div>
               </div>
             </button>
             <button type="button" onclick="sendWhatsAppReceipt('${t.numero}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/30 text-emerald-300 text-xs shrink-0" title="Enviar comprobante WhatsApp">📲</button>
@@ -672,6 +711,7 @@
       let paidCount = 0;
       let paidUsd = 0;
       let reservedCount = 0;
+      let giftedCount = 0;
       let availCount = 0;
 
       tickets.forEach(t => {
@@ -683,46 +723,59 @@
           paidUsd += unit;
         } else if (t.estado === 'Apartado') {
           reservedCount++;
+        } else if (t.estado === 'Regalado') {
+          giftedCount++;
         } else {
           availCount++;
         }
       });
 
       const netProy = paidUsd - PRIZE_ESTIMATED_COST;
-      const totalTaken = paidCount + reservedCount;
-      const faltanMin = Math.max(0, MIN_TICKETS_TARGET - totalTaken);
+      // La meta mínima de 80 boletos cuenta solo los boletos de pago (pagados + apartados)
+      const totalBilled = paidCount + reservedCount;
+      const faltanMin = Math.max(0, MIN_TICKETS_TARGET - totalBilled);
       const pctPaid = Math.round((paidCount / 100) * 100);
       const pctRes = Math.round((reservedCount / 100) * 100);
-      const pctTotal = pctPaid + pctRes;
+      const pctGifted = Math.round((giftedCount / 100) * 100);
+      const pctTotal = pctPaid + pctRes + pctGifted;
 
       const elPaid = document.getElementById('kpi-paid');
       const elPaidUsd = document.getElementById('kpi-paid-usd');
       const elRes = document.getElementById('kpi-reserved');
+      const elGifted = document.getElementById('kpi-gifted');
       const elAvail = document.getElementById('kpi-avail');
       const elNet = document.getElementById('kpi-net');
       const elMin = document.getElementById('kpi-min-status');
       const elPct = document.getElementById('kpi-pct-label');
       const elBar = document.getElementById('progress-fill');
       const elBarRes = document.getElementById('progress-fill-reserved');
+      const elBarGifted = document.getElementById('progress-fill-gifted');
 
       if (elPaid) elPaid.innerHTML = `${paidCount}<span class="text-xs text-gray-500 font-semibold">/100</span>`;
       if (elPaidUsd) elPaidUsd.textContent = `$${paidUsd.toLocaleString('en-US')}`;
       if (elRes) elRes.textContent = reservedCount;
+      if (elGifted) elGifted.textContent = giftedCount;
       if (elAvail) elAvail.textContent = `${availCount} libres`;
       if (elNet) {
         elNet.textContent = netProy >= 0
           ? `+$${netProy.toLocaleString('en-US')}`
           : `-$${Math.abs(netProy).toLocaleString('en-US')}`;
-        elNet.className = `text-lg sm:text-xl font-black ${netProy >= 0 ? 'text-emerald-400' : 'text-yellow-400'}`;
+        elNet.className = `font-display text-lg sm:text-2xl font-extrabold ${netProy >= 0 ? 'text-emerald-400' : 'text-yellow-400'}`;
       }
       if (elMin) {
         elMin.textContent = faltanMin === 0
           ? '✅ ¡Meta mínima de 80 alcanzada!'
           : `Faltan ${faltanMin} para mínimo (80)`;
       }
-      if (elPct) elPct.innerHTML = `<span class="text-white">${pctTotal}%</span> <span class="text-gray-400 font-semibold">(${pctPaid}%</span><span class="text-emerald-400">●</span> <span class="text-gray-400 font-semibold">+ ${pctRes}%</span><span class="text-amber-400">●</span><span class="text-gray-400 font-semibold">)</span>`;
+      if (elPct) {
+        const giftedChunk = pctGifted > 0
+          ? ` <span class="text-gray-400 font-semibold">+ ${pctGifted}%</span><span class="text-purple-400">●</span>`
+          : '';
+        elPct.innerHTML = `<span class="text-white">${pctTotal}%</span> <span class="text-gray-400 font-semibold">(${pctPaid}%</span><span class="text-emerald-400">●</span> <span class="text-gray-400 font-semibold">+ ${pctRes}%</span><span class="text-amber-400">●</span>${giftedChunk}<span class="text-gray-400 font-semibold">)</span>`;
+      }
       if (elBar) elBar.style.width = `${pctPaid}%`;
       if (elBarRes) elBarRes.style.width = `${pctRes}%`;
+      if (elBarGifted) elBarGifted.style.width = `${pctGifted}%`;
     }
 
     function renderBoardGrid() {
@@ -742,6 +795,10 @@
           cardCls = 'bg-gradient-to-b from-amber-900/50 to-amber-950/75 border-amber-400/45 shadow-[inset_0_1px_0_rgba(251,191,36,0.2)] text-amber-100';
           badgeHtml = `<span class="text-[9px] font-semibold text-amber-300/95 truncate w-full text-center">${escapeHtml(t.nombre || 'Apartado')}</span>`;
           statusDot = '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)]"></span>';
+        } else if (t.estado === 'Regalado') {
+          cardCls = 'bg-gradient-to-b from-purple-900/55 to-purple-950/80 border-purple-400/45 shadow-[inset_0_1px_0_rgba(192,132,252,0.2)] text-purple-100';
+          badgeHtml = `<span class="text-[9px] font-semibold text-purple-300/95 truncate w-full text-center">🎁 ${escapeHtml(t.nombre || 'Regalado')}</span>`;
+          statusDot = '<span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_rgba(192,132,252,0.9)]"></span>';
         }
 
         if (isSelected) {
@@ -834,6 +891,176 @@
       openEditModal(Array.from(selectedNumbers).sort());
     }
 
+    // ==================== UTILIDADES DE ASOCIACIÓN DE PROMO 2x $40 ====================
+    function normalizeText(val) {
+      return String(val || '').trim().toLowerCase();
+    }
+
+    function normalizePhone(val) {
+      return String(val || '').replace(/\D/g, '');
+    }
+
+    // Verifica si dos boletos pertenecen al mismo participante (por nombre o teléfono)
+    function isSameParticipant(a, b) {
+      const nameA = normalizeText(a?.nombre);
+      const nameB = normalizeText(b?.nombre);
+      const phoneA = normalizePhone(a?.telefono);
+      const phoneB = normalizePhone(b?.telefono);
+      if (nameA && nameB && nameA === nameB) return true;
+      if (phoneA && phoneB && phoneA.slice(-10) === phoneB.slice(-10)) return true;
+      return false;
+    }
+
+    // Formatea una lista de números en español (ej. "#10 y #25" o "#10, #11 y #12")
+    function formatTicketList(nums) {
+      if (!nums || nums.length === 0) return '';
+      if (nums.length === 1) return `#${nums[0]}`;
+      if (nums.length === 2) return `#${nums[0]} y #${nums[1]}`;
+      return `${nums.slice(0, -1).map(n => `#${n}`).join(', ')} y #${nums[nums.length - 1]}`;
+    }
+
+    // Extrae los números asociados desde la etiqueta "Pago doble junto al #XX"
+    function extractPromoPeerNumsFromRef(ref) {
+      const str = String(ref || '');
+      const match = str.match(/Pago doble junto al\s+([^•]+)/i);
+      if (!match) return [];
+      const found = [];
+      const re = /#(\d{1,2})\b/g;
+      let m;
+      while ((m = re.exec(match[1])) !== null) {
+        found.push(m[1].padStart(2, '0'));
+      }
+      return found;
+    }
+
+    // Elimina la etiqueta automática de "Pago doble junto al #XX" para editar/reconstruir limpio
+    function stripPromoTag(ref) {
+      return String(ref || '')
+        .replace(/\s*•?\s*Pago doble junto al\s+(?:#\d{1,2}(?:\s*,\s*)?)+/gi, '')
+        .replace(/^\s*•\s*|\s*•\s*$/g, '')
+        .trim();
+    }
+
+    // Busca los boletos compañeros asociados a la misma promoción 2x $40
+    function findPromoPeers(ticket) {
+      if (!ticket || ticket.estado === 'Disponible' || ticket.estado === 'Regalado') return [];
+
+      const peerMap = new Map();
+      const addPeer = (candidate, requireSameOwner = true) => {
+        if (!candidate || candidate.numero === ticket.numero || candidate.estado === 'Disponible' || candidate.estado === 'Regalado') return;
+        if (requireSameOwner && !isSameParticipant(ticket, candidate)) return;
+        peerMap.set(candidate.numero, candidate);
+      };
+
+      // 1. Referencia directa en este boleto
+      extractPromoPeerNumsFromRef(ticket.referencia).forEach(num => {
+        const idx = parseInt(num, 10);
+        if (!Number.isNaN(idx) && tickets[idx]) {
+          addPeer(tickets[idx], true);
+        }
+      });
+
+      // 2. Referencia inversa desde otro boleto que mencione este número
+      tickets.forEach(t => {
+        if (t.numero === ticket.numero || t.estado === 'Disponible' || t.estado === 'Regalado') return;
+        const refs = extractPromoPeerNumsFromRef(t.referencia);
+        if (refs.includes(ticket.numero)) {
+          addPeer(t, true);
+        }
+      });
+
+      // 3. Mismo participante y misma fecha/hora dentro de una tarifa promocional
+      const ticketName = normalizeText(ticket.nombre);
+      const ticketFecha = String(ticket.fecha || '').trim();
+      const ticketIsPromo = String(ticket.tarifa || '').includes('Promo');
+
+      if (ticketName && ticketFecha) {
+        tickets.forEach(t => {
+          if (t.numero === ticket.numero || t.estado === 'Disponible' || t.estado === 'Regalado') return;
+          const sameName = normalizeText(t.nombre) === ticketName;
+          const sameFecha = String(t.fecha || '').trim() === ticketFecha;
+          const anyPromo = ticketIsPromo || String(t.tarifa || '').includes('Promo');
+          if (sameName && sameFecha && anyPromo) {
+            addPeer(t, false);
+          }
+        });
+      }
+
+      return Array.from(peerMap.values()).sort((a, b) => a.numero.localeCompare(b.numero));
+    }
+
+    // Retorna los pares vinculados que se actualizarán junto con el boleto actual
+    function getActiveLinkedPeers(estado, tarifa) {
+      if (editingNumbers.length !== 1 || estado === 'Disponible' || estado === 'Regalado' || !String(tarifa || '').includes('Promo')) {
+        return [];
+      }
+      if (estado === 'Pagado') {
+        return editingLinkedPeers;
+      }
+      // Si sigue en Apartado, evitar revertir un compañero que ya esté Pagado
+      return editingLinkedPeers.filter(p => p.estado !== 'Pagado');
+    }
+
+    // Rellena el selector del 2do número de promo priorizando apartados del mismo participante
+    function populatePromoSecondSelect(primaryNum, firstTicket) {
+      const promoSelect = document.getElementById('f-promo-second');
+      if (!promoSelect) return;
+
+      const isAvail = firstTicket.estado === 'Disponible';
+      const sameOwnerCandidates = (!isAvail && firstTicket.estado !== 'Regalado')
+        ? tickets.filter(t => {
+            if (t.numero === primaryNum || t.estado === 'Disponible' || t.estado === 'Regalado') return false;
+            if (!isSameParticipant(firstTicket, t)) return false;
+            if (t.estado === 'Apartado') return true;
+            // Incluir también otro boleto Promo Pagado del mismo dueño que aún no esté vinculado
+            return t.estado === 'Pagado'
+              && String(t.tarifa || '').includes('Promo')
+              && extractPromoPeerNumsFromRef(t.referencia).length === 0;
+          })
+        : [];
+
+      const sameOwnerSet = new Set(sameOwnerCandidates.map(t => t.numero));
+      const availTickets = tickets.filter(t => t.estado === 'Disponible' && t.numero !== primaryNum);
+      const otherReserved = tickets.filter(t =>
+        t.estado === 'Apartado' && t.numero !== primaryNum && !sameOwnerSet.has(t.numero)
+      );
+
+      let html = '<option value="">Selecciona el otro número...</option>';
+
+      if (sameOwnerCandidates.length > 0) {
+        html += '<optgroup label="🎟️ Otros boletos de este participante">';
+        html += sameOwnerCandidates
+          .map(t => `<option value="${t.numero}">Boleto #${t.numero} (${escapeHtml(t.estado)} • ${escapeHtml(t.nombre || 'Mismo dueño')})</option>`)
+          .join('');
+        html += '</optgroup>';
+      }
+
+      if (availTickets.length > 0) {
+        html += '<optgroup label="🟢 Boletos disponibles">';
+        html += availTickets
+          .map(t => `<option value="${t.numero}">Boleto #${t.numero}</option>`)
+          .join('');
+        html += '</optgroup>';
+      }
+
+      if (otherReserved.length > 0) {
+        html += '<optgroup label="🟡 Otros boletos apartados">';
+        html += otherReserved
+          .map(t => `<option value="${t.numero}">Boleto #${t.numero} (Apartado • ${escapeHtml(t.nombre || 'Sin nombre')})</option>`)
+          .join('');
+        html += '</optgroup>';
+      }
+
+      promoSelect.innerHTML = html;
+
+      // Si el boleto ya existía y el mismo participante tiene exactamente 1 boleto compañero sin vincular, preseleccionarlo
+      if (!isAvail && sameOwnerCandidates.length === 1) {
+        promoSelect.value = sameOwnerCandidates[0].numero;
+      } else {
+        promoSelect.value = '';
+      }
+    }
+
     function openEditModal(nums) {
       editingNumbers = nums;
       const first = tickets[parseInt(nums[0], 10)];
@@ -843,50 +1070,47 @@
 
       const isAvail = first.estado === 'Disponible';
       editingWasAvailable = isAvail;
+      editingLinkedPeers = (nums.length === 1 && !isAvail) ? findPromoPeers(first) : [];
+
       const defaultEstado = isAvail ? 'Pagado' : first.estado;
       document.querySelectorAll('input[name="f-estado"]').forEach(r => {
         r.checked = r.value === defaultEstado;
       });
 
-      const promoSelect = document.getElementById('f-promo-second');
-      if (promoSelect) {
-        const availOpts = tickets
-          .filter(t => t.estado === 'Disponible' && t.numero !== nums[0])
-          .map(t => `<option value="${t.numero}">Boleto #${t.numero}</option>`)
-          .join('');
-        promoSelect.innerHTML = `<option value="">Selecciona el otro número...</option>${availOpts}`;
-        promoSelect.value = '';
-      }
+      populatePromoSecondSelect(nums[0], first);
 
       document.getElementById('f-nombre').value = isAvail ? '' : (first.nombre || '');
       document.getElementById('f-telefono').value = isAvail ? '' : (first.telefono || '');
+      const validTarifas = ['Individual ($25)', 'Promo 2x $40 ($20 c/u)'];
+      const savedTarifa = validTarifas.includes(first.tarifa) ? first.tarifa : '';
       const autoTarifa = nums.length >= 2 && nums.length % 2 === 0
         ? 'Promo 2x $40 ($20 c/u)'
-        : (isAvail ? '' : (first.tarifa || ''));
+        : (isAvail ? '' : savedTarifa);
       document.getElementById('f-tarifa').value = autoTarifa;
-      const savedMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
+      const rawMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
+      const validMetodos = ['Pago Móvil', 'Efectivo', 'Binance USDT'];
+      const savedMetodo = validMetodos.includes(rawMetodo) ? rawMetodo : '';
       document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : '';
 
       const savedBcv = localStorage.getItem(BCV_STORAGE_KEY) || '';
       document.getElementById('f-tasa-bcv').value = savedBcv;
-      document.getElementById('f-monto-bs').value = first.montoBs ? (first.montoBs * nums.length).toFixed(2) : '';
+
+      // Sumar el monto en Bs real de todos los boletos involucrados (evita dividir a la mitad al reabrir)
+      const initialBsGroup = nums.length === 1 && editingLinkedPeers.length > 0 && String(autoTarifa).includes('Promo')
+        ? [first, ...editingLinkedPeers]
+        : nums.map(n => tickets[parseInt(n, 10)]);
+      const initialTotalBs = initialBsGroup.reduce((sum, t) => sum + (Number(t?.montoBs) || 0), 0);
+      document.getElementById('f-monto-bs').value = initialTotalBs > 0 ? initialTotalBs.toFixed(2) : '';
 
       const nowStr = new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       document.getElementById('f-fecha').value = first.fecha || nowStr;
-      document.getElementById('f-referencia').value = first.referencia || '';
+      document.getElementById('f-referencia').value = isAvail ? '' : stripPromoTag(first.referencia || '');
 
       const pairBadge = document.getElementById('modal-pair-badge');
       if (pairBadge) {
         if (nums.length === 1 && !isAvail) {
-          const peers = tickets.filter(t =>
-            t.numero !== first.numero &&
-            t.estado !== 'Disponible' &&
-            first.nombre &&
-            t.nombre.toLowerCase() === first.nombre.toLowerCase() &&
-            t.fecha === first.fecha
-          );
-          if (peers.length > 0) {
-            pairBadge.textContent = `🔗 Pago doble junto al ${peers.map(p => '#' + p.numero).join(', ')}`;
+          if (editingLinkedPeers.length > 0) {
+            pairBadge.textContent = `🔗 Promo 2x $40 junto al ${editingLinkedPeers.map(p => '#' + p.numero).join(', ')}`;
             pairBadge.classList.remove('hidden');
           } else if (String(first.referencia || '').includes('Pago doble')) {
             pairBadge.textContent = `🔗 ${first.referencia}`;
@@ -899,7 +1123,7 @@
         }
       }
 
-      recalcModalTotals(Boolean(first.montoBs));
+      recalcModalTotals(initialTotalBs > 0);
       document.getElementById('edit-modal').classList.remove('hidden');
     }
 
@@ -909,20 +1133,73 @@
 
     function recalcModalTotals(preserveBs = false) {
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
+      const isGifted = estado === 'Regalado';
+      const isFreeState = estado === 'Disponible' || isGifted;
       const tarifa = document.getElementById('f-tarifa').value;
       const metodo = document.getElementById('f-metodo').value;
-      const needsSecondPromo = editingNumbers.length === 1 && editingWasAvailable && estado !== 'Disponible' && tarifa.includes('Promo');
+
+      // Ajustar visibilidad de campos de cobro cuando el boleto es Regalado / Cortesía
+      document.getElementById('gifted-info-wrap')?.classList.toggle('hidden', !isGifted);
+      document.getElementById('tarifa-metodo-wrap')?.classList.toggle('hidden', isGifted);
+      document.getElementById('calc-box')?.classList.toggle('hidden', isGifted);
+      const telLabel = document.getElementById('f-telefono-label');
+      if (telLabel) {
+        telLabel.textContent = isGifted ? 'Teléfono / WhatsApp (Opcional)' : 'Teléfono / WhatsApp *';
+      }
+
+      const isSinglePromo = editingNumbers.length === 1 && !isFreeState && tarifa.includes('Promo');
+      const hasLinkedPeers = isSinglePromo && editingLinkedPeers.length > 0;
+      const activeLinkedPeers = getActiveLinkedPeers(estado, tarifa);
+      const needsSecondPromo = isSinglePromo && !hasLinkedPeers;
+
+      const linkedWrap = document.getElementById('promo-linked-wrap');
+      const linkedTitle = document.getElementById('promo-linked-title');
+      const linkedDesc = document.getElementById('promo-linked-desc');
+      if (linkedWrap && linkedTitle && linkedDesc) {
+        linkedWrap.classList.toggle('hidden', !hasLinkedPeers);
+        if (hasLinkedPeers) {
+          const allNums = Array.from(new Set([editingNumbers[0], ...editingLinkedPeers.map(p => p.numero)])).sort();
+          const pairLabel = formatTicketList(allNums);
+          if (estado === 'Pagado') {
+            linkedWrap.className = 'bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-3 space-y-1';
+            linkedTitle.className = 'text-[11px] font-bold text-emerald-300';
+            linkedDesc.className = 'text-[11px] text-emerald-100/85 leading-snug';
+            linkedTitle.textContent = `🔗 Promo 2x $40 asociada: ${pairLabel}`;
+            linkedDesc.textContent = `Al guardar como Pagado, se marcarán los ${allNums.length} boletos (${pairLabel}) como Pagados en esta promoción ($20 c/u • Total $${20 * allNums.length}).`;
+          } else {
+            linkedWrap.className = 'bg-yellow-500/10 border border-yellow-500/35 rounded-xl p-3 space-y-1';
+            linkedTitle.className = 'text-[11px] font-bold text-yellow-300';
+            linkedDesc.className = 'text-[11px] text-yellow-100/85 leading-snug';
+            linkedTitle.textContent = `🔗 Promo 2x $40 asociada: ${pairLabel}`;
+            linkedDesc.textContent = `Al cambiar el estado a Pagado, se asociarán automáticamente los ${allNums.length} boletos (${pairLabel}) como Pagados en la promo.`;
+          }
+        }
+      }
+
       document.getElementById('promo-second-wrap')?.classList.toggle('hidden', !needsSecondPromo);
+      const promoSecondHelp = document.getElementById('promo-second-help');
+      if (promoSecondHelp && needsSecondPromo) {
+        const picked = document.getElementById('f-promo-second')?.value || '';
+        const pairStr = picked ? `#${editingNumbers[0]} y #${picked}` : 'ambos boletos';
+        promoSecondHelp.textContent = estado === 'Pagado'
+          ? `Al guardar como Pagado, ${pairStr} quedarán asociados como Pagados en la Promo 2x $40 ($20 c/u).`
+          : `Al guardar, ${pairStr} quedarán vinculados en la Promo 2x $40.`;
+      }
+
+      let effectiveCount = editingNumbers.length;
+      if (isSinglePromo) {
+        effectiveCount = hasLinkedPeers ? (1 + activeLinkedPeers.length) : 2;
+      }
 
       let totalUsd = 0;
-      if (estado !== 'Disponible' && tarifa) {
+      if (!isFreeState && tarifa) {
         totalUsd = tarifa.includes('Promo')
-          ? (editingNumbers.length === 1 ? 40 : 20 * editingNumbers.length)
-          : 25 * editingNumbers.length;
+          ? 20 * effectiveCount
+          : 25 * effectiveCount;
       }
       document.getElementById('f-total-usd').textContent = `$${totalUsd.toFixed(2)}`;
 
-      const isBs = metodo === 'Pago Móvil' && estado !== 'Disponible';
+      const isBs = metodo === 'Pago Móvil' && !isFreeState;
       document.getElementById('bcv-rate-wrap')?.classList.toggle('hidden', !isBs);
       document.getElementById('bs-amount-wrap')?.classList.toggle('hidden', !isBs);
 
@@ -945,6 +1222,8 @@
     async function handleSaveTickets(e) {
       e.preventDefault();
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
+      const isGifted = estado === 'Regalado';
+      const isFreeState = estado === 'Disponible' || isGifted;
       const nombre = document.getElementById('f-nombre').value.trim();
       const telefono = document.getElementById('f-telefono').value.trim();
       const tarifa = document.getElementById('f-tarifa').value;
@@ -956,26 +1235,35 @@
           document.getElementById('f-nombre')?.focus();
           return;
         }
-        if (!telefono) {
-          showToast('Debes ingresar Teléfono / WhatsApp', 'error');
-          document.getElementById('f-telefono')?.focus();
-          return;
-        }
-        if (!tarifa) {
-          showToast('Debes seleccionar una Tarifa Aplicada', 'error');
-          document.getElementById('f-tarifa')?.focus();
-          return;
-        }
-        if (!metodo) {
-          showToast('Debes seleccionar un Método de Pago', 'error');
-          document.getElementById('f-metodo')?.focus();
-          return;
+        if (!isGifted) {
+          if (!telefono) {
+            showToast('Debes ingresar Teléfono / WhatsApp', 'error');
+            document.getElementById('f-telefono')?.focus();
+            return;
+          }
+          if (!tarifa) {
+            showToast('Debes seleccionar una Tarifa Aplicada', 'error');
+            document.getElementById('f-tarifa')?.focus();
+            return;
+          }
+          if (!metodo) {
+            showToast('Debes seleccionar un Método de Pago', 'error');
+            document.getElementById('f-metodo')?.focus();
+            return;
+          }
         }
       }
 
-      const needsSecondPromo = editingNumbers.length === 1 && editingWasAvailable && estado !== 'Disponible' && tarifa.includes('Promo');
+      const isSinglePromo = editingNumbers.length === 1 && !isFreeState && tarifa.includes('Promo');
+      const hasLinkedPeers = isSinglePromo && editingLinkedPeers.length > 0;
+      const activeLinkedPeers = getActiveLinkedPeers(estado, tarifa);
+      const needsSecondPromo = isSinglePromo && !hasLinkedPeers;
+
       let targetNums = [...editingNumbers];
-      if (needsSecondPromo) {
+      if (hasLinkedPeers) {
+        // Asociar automáticamente los boletos vinculados de la promoción (p. ej. pasar ambos a Pagado)
+        activeLinkedPeers.forEach(p => targetNums.push(p.numero));
+      } else if (needsSecondPromo) {
         const secondNum = document.getElementById('f-promo-second')?.value || '';
         if (!secondNum) {
           showToast('Selecciona el 2do número para la Promo 2x $40', 'error');
@@ -984,21 +1272,24 @@
         }
         targetNums.push(secondNum);
       }
+      targetNums = Array.from(new Set(targetNums)).sort();
 
-      const totalBs = parseFloat(document.getElementById('f-monto-bs').value) || 0;
+      const totalBs = isFreeState ? 0 : (parseFloat(document.getElementById('f-monto-bs').value) || 0);
       const unitBs = targetNums.length > 0 ? Number((totalBs / targetNums.length).toFixed(2)) : 0;
       const fecha = document.getElementById('f-fecha').value.trim();
-      const referencia = document.getElementById('f-referencia').value.trim();
+      const baseReferencia = stripPromoTag(document.getElementById('f-referencia').value.trim());
 
-      const isDoublePay = estado !== 'Disponible' && targetNums.length >= 2 && tarifa.includes('Promo');
+      const isDoublePay = !isFreeState && targetNums.length >= 2 && tarifa.includes('Promo');
 
       const updates = targetNums.map(num => {
         const idx = parseInt(num, 10);
         const unitUsd = estado === 'Pagado' ? (tarifa.includes('Promo') ? 20 : 25) : 0;
-        let finalRef = referencia;
-        if (isDoublePay && !referencia.includes('Pago doble')) {
+        let finalRef = baseReferencia;
+        if (isDoublePay) {
           const peersList = targetNums.filter(n => n !== num).map(n => `#${n}`).join(', ');
-          finalRef = referencia ? `${referencia} • Pago doble junto al ${peersList}` : `Pago doble junto al ${peersList}`;
+          finalRef = baseReferencia
+            ? `${baseReferencia} • Pago doble junto al ${peersList}`
+            : `Pago doble junto al ${peersList}`;
         }
         const updated = estado === 'Disponible'
           ? {
@@ -1012,6 +1303,19 @@
               montoBs: 0,
               fecha: '',
               referencia: ''
+            }
+          : isGifted
+          ? {
+              numero: num,
+              nombre,
+              telefono,
+              estado: 'Regalado',
+              metodo: 'Cortesía',
+              tarifa: 'Regalado ($0)',
+              montoUsd: 0,
+              montoBs: 0,
+              fecha,
+              referencia: baseReferencia
             }
           : {
               numero: num,
@@ -1043,7 +1347,13 @@
           body: JSON.stringify({ updates })
         });
         setSyncState('connected', 'Sincronizado');
-        showToast(`✅ ${updates.length} boleto(s) guardado(s)`);
+        if (isGifted) {
+          showToast(`🎁 ${updates.length} boleto(s) guardado(s) como Regalado`);
+        } else if (isDoublePay && estado === 'Pagado') {
+          showToast(`✅ Promo 2x $40 pagada: ${formatTicketList(targetNums)}`);
+        } else {
+          showToast(`✅ ${updates.length} boleto(s) guardado(s)`);
+        }
       } catch (_) {
         setSyncState('error', 'Guardado local');
         showToast('Guardado localmente (revisa conexión)', 'error');
@@ -1092,6 +1402,7 @@
 
       const paidTickets = tickets.filter(t => t.estado === 'Pagado');
       const reservedTickets = tickets.filter(t => t.estado === 'Apartado');
+      const giftedTickets = tickets.filter(t => t.estado === 'Regalado');
 
       const getUnitUsd = t => Number(t.montoUsd) > 0
         ? Number(t.montoUsd)
@@ -1139,7 +1450,11 @@
 
       if (elTotUsd) elTotUsd.textContent = `$${totalPaidUsd.toLocaleString('en-US')}`;
       if (elTotBs) elTotBs.textContent = `Bs. ${totalPaidBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      if (elTotCnt) elTotCnt.textContent = `${paidTickets.length} boleto(s) pagado(s)`;
+      if (elTotCnt) {
+        elTotCnt.textContent = giftedTickets.length > 0
+          ? `${paidTickets.length} boleto(s) pagado(s) • 🎁 ${giftedTickets.length} regalado(s)`
+          : `${paidTickets.length} boleto(s) pagado(s)`;
+      }
       if (elResUsd) elResUsd.textContent = `$${totalReservedUsd.toLocaleString('en-US')}`;
       if (elResCnt) elResCnt.textContent = `${reservedTickets.length} boleto(s)`;
       if (elNet) {
@@ -1261,13 +1576,28 @@
           ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">✅ Pagado</span>'
           : t.estado === 'Apartado'
           ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">🟡 Apartado</span>'
+          : t.estado === 'Regalado'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/35">🎁 Regalado</span>'
           : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.06] text-gray-400 border border-white/10">🟢 Disponible</span>';
+
+        const promoPeers = t.estado !== 'Disponible' && t.estado !== 'Regalado' && String(t.tarifa || '').includes('Promo')
+          ? findPromoPeers(t)
+          : [];
+        const promoBadge = promoPeers.length > 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/15 text-yellow-300 border border-yellow-500/35">🔗 Promo ${promoPeers.map(p => '#' + p.numero).join(', ')}</span>`
+          : '';
 
         const numBoxCls = t.estado === 'Pagado'
           ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
           : t.estado === 'Apartado'
           ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+          : t.estado === 'Regalado'
+          ? 'bg-purple-500/15 border-purple-500/35 text-purple-300'
           : 'bg-white/[0.04] border-yellow-500/25 text-yellow-400';
+
+        const subDetail = t.estado === 'Regalado'
+          ? `${t.telefono ? escapeHtml(t.telefono) + ' • ' : ''}<span class="text-purple-300 font-semibold">Cortesía ($0)</span>`
+          : `${t.telefono ? escapeHtml(t.telefono) + ' • ' : ''}${t.metodo || 'Sin pago'} ${t.montoUsd ? `<span class="text-emerald-300 font-semibold">($${t.montoUsd})</span>` : ''}`;
 
         return `
           <div class="glass-card border border-white/10 hover:border-white/20 rounded-2xl p-3 flex items-center justify-between gap-2.5 transition">
@@ -1279,9 +1609,10 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-bold text-white truncate">${escapeHtml(t.nombre || 'Sin asignar')}</span>
                   ${badge}
+                  ${promoBadge}
                 </div>
                 <p class="text-[11px] text-gray-400 truncate mt-0.5">
-                  ${t.telefono ? escapeHtml(t.telefono) + ' • ' : ''}${t.metodo || 'Sin pago'} ${t.montoUsd ? `<span class="text-emerald-300 font-semibold">($${t.montoUsd})</span>` : ''}
+                  ${subDetail}
                 </p>
               </div>
             </div>
@@ -1302,11 +1633,12 @@
       const numsList = sameOwner.map(x => `*#${x.numero}*`).join(', ');
       const totalUsd = sameOwner.reduce((acc, x) => acc + (x.estado === 'Pagado' ? (String(x.tarifa).includes('Promo') ? 20 : 25) : 0), 0);
 
+      const estadoLabel = t.estado === 'Regalado' ? 'REGALADO (CORTESÍA)' : t.estado.toUpperCase();
       const text = `*COMPROBANTE OFICIAL - GRAN RIFA NAVIDEÑA*\n\n`
         + `• *Premio:* iPhone 18 Pro Max (256 GB) Nuevo y Sellado\n`
         + `• *Participante:* ${t.nombre || 'Participante'}\n`
         + `• *Número(s):* ${numsList}\n`
-        + `• *Estado:* ${t.estado.toUpperCase()}\n`
+        + `• *Estado:* ${estadoLabel}\n`
         + (totalUsd > 0 ? `• *Monto Pagado:* $${totalUsd} USD (${t.metodo})\n` : '')
         + `• *Sorteo:* Jueves 24 de diciembre - Triple Gana (4:00 PM - 2 últimos dígitos sin signo)\n\n`
         + `¡Mucha suerte!`;
@@ -1433,7 +1765,8 @@
         const x = startX + col * (cellW + gap);
         const y = startY + row * (cellH + gap);
 
-        const isPaid = t.estado === 'Pagado';
+        // Los boletos pagados y regalados se muestran ocupados/tachados en el flyer público
+        const isPaid = t.estado === 'Pagado' || t.estado === 'Regalado';
         const isReserved = showReserved && t.estado === 'Apartado';
 
         if (isPaid) {
@@ -1487,14 +1820,16 @@
       });
 
       // Leyenda rápida debajo de la cuadrícula
-      const paidTotal = tickets.filter(t => t.estado === 'Pagado').length;
+      const occupiedTotal = tickets.filter(t => t.estado === 'Pagado' || t.estado === 'Regalado').length;
+      const giftedTotal = tickets.filter(t => t.estado === 'Regalado').length;
       const reservedTotal = showReserved ? tickets.filter(t => t.estado === 'Apartado').length : 0;
-      const availTotal = 100 - paidTotal - reservedTotal;
+      const availTotal = 100 - occupiedTotal - reservedTotal;
+      const takenWord = giftedTotal > 0 ? 'Ocupados' : 'Vendidos';
       ctx.fillStyle = '#D1D5DB';
       ctx.font = '700 25px Inter, sans-serif';
       const legendText = showReserved
-        ? `🟢 Libres: ${availTotal}   •   🟠 Apartados: ${reservedTotal}   •   ❌ Vendidos: ${paidTotal}`
-        : `🎟️ Disponibles: ${availTotal} de 100   •   ❌ Vendidos: ${paidTotal}`;
+        ? `🟢 Libres: ${availTotal}   •   🟠 Apartados: ${reservedTotal}   •   ❌ ${takenWord}: ${occupiedTotal}`
+        : `🎟️ Disponibles: ${availTotal} de 100   •   ❌ ${takenWord}: ${occupiedTotal}`;
       ctx.fillText(legendText, W / 2, 1632);
 
       // Tarjeta Footer de Sorteo
@@ -1563,7 +1898,7 @@
 
     function copyWhatsAppTextList() {
       const lines = tickets.map(t => {
-        const icon = t.estado === 'Pagado' ? '❌' : t.estado === 'Apartado' ? '🟡' : '🟢';
+        const icon = (t.estado === 'Pagado' || t.estado === 'Regalado') ? '❌' : t.estado === 'Apartado' ? '🟡' : '🟢';
         return `${t.numero} - ${icon}`;
       });
       const text = `🎄📱 *RIFA NAVIDEÑA: IPHONE 18 PRO MAX (256 GB)* 📱🎄\n`
@@ -1677,7 +2012,7 @@
         if (data && data.ok && Array.isArray(data.tickets) && data.tickets.length === 100) {
           const nextTickets = data.tickets.map((t, i) => {
             const rawEstado = String(t.estado || 'Disponible');
-            const estado = (rawEstado === 'Pagado' || rawEstado === 'Apartado') ? rawEstado : 'Disponible';
+            const estado = (rawEstado === 'Pagado' || rawEstado === 'Apartado' || rawEstado === 'Regalado') ? rawEstado : 'Disponible';
             const clean = estado === 'Disponible';
             return {
               numero: String(t.numero ?? i).padStart(2, '0'),
