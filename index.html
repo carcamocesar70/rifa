@@ -319,7 +319,7 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Total Recaudado (Pagados)</span>
           <div class="flex items-baseline justify-between mt-1 tabular-nums">
             <span id="pay-total-usd" class="font-display text-2xl font-extrabold text-emerald-400">$0</span>
-            <span id="pay-total-bs" class="text-xs font-bold text-yellow-300">Bs. 0.00</span>
+            <span class="text-[11px] font-semibold text-emerald-300/80">USD</span>
           </div>
           <p id="pay-total-count" class="text-[11px] text-gray-400 mt-1">0 boletos pagados</p>
         </div>
@@ -349,7 +349,7 @@
           <h2 class="font-display text-sm sm:text-base font-extrabold text-white">Desglose por Método de Pago</h2>
           <span class="text-[11px] text-gray-400">Solo boletos pagados</span>
         </div>
-        <div id="payments-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div id="payments-breakdown" class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <!-- Renderizado dinámico -->
         </div>
       </div>
@@ -360,7 +360,6 @@
           <h3 class="font-display text-sm font-extrabold text-white">Detalle de Ingresos</h3>
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button onclick="setPayMethodFilter('all')" id="pm-all" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-yellow-500 text-gray-950 whitespace-nowrap transition">Todos</button>
-            <button onclick="setPayMethodFilter('Pago Móvil')" id="pm-Pago Móvil" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">📱 Pago Móvil</button>
             <button onclick="setPayMethodFilter('Efectivo')" id="pm-Efectivo" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">💵 Efectivo</button>
             <button onclick="setPayMethodFilter('Binance USDT')" id="pm-Binance USDT" class="pm-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/[0.05] text-gray-300 hover:bg-white/10 whitespace-nowrap transition">🟡 Binance USDT</button>
           </div>
@@ -499,7 +498,6 @@
             <label class="block text-[11px] font-semibold text-gray-400 mb-1">Método de Pago *</label>
             <select id="f-metodo" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-white/10 rounded-xl px-3 py-2.5 text-white font-semibold focus:outline-none focus:border-yellow-500/70 transition">
               <option value="">Selecciona método...</option>
-              <option value="Pago Móvil">Pago Móvil</option>
               <option value="Efectivo">Efectivo ($ USD)</option>
               <option value="Binance USDT">Binance USDT</option>
             </select>
@@ -515,27 +513,17 @@
         <!-- Selector 2do Número para Promo 2x $40 -->
         <div id="promo-second-wrap" class="hidden bg-yellow-500/10 border border-yellow-500/35 rounded-xl p-3 space-y-1.5">
           <label for="f-promo-second" class="block text-[11px] font-bold text-yellow-300">🎟️ 2do Número de la Promo 2x $40 *</label>
-          <select id="f-promo-second" onchange="recalcModalTotals(true)" class="w-full bg-[#070B14] border border-yellow-500/40 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-yellow-400 transition">
+          <select id="f-promo-second" onchange="recalcModalTotals()" class="w-full bg-[#070B14] border border-yellow-500/40 rounded-xl px-3 py-2 text-white font-bold focus:outline-none focus:border-yellow-400 transition">
             <option value="">Selecciona el otro número...</option>
           </select>
           <p id="promo-second-help" class="text-[10px] text-yellow-200/80 leading-snug"></p>
         </div>
 
-        <!-- Cálculo BCV y Bolívares -->
-        <div id="calc-box" class="bg-[#060911] border border-white/10 rounded-xl p-3 space-y-2">
+        <!-- Resumen de Total en USD -->
+        <div id="calc-box" class="bg-[#060911] border border-white/10 rounded-xl p-3">
           <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[10px] text-gray-400 block">Total USD:</span>
-              <span id="f-total-usd" class="font-display text-base font-extrabold text-emerald-400 tabular-nums">$25.00</span>
-            </div>
-            <div id="bcv-rate-wrap" class="flex items-center gap-1.5">
-              <span class="text-[10px] text-gray-400">Tasa BCV:</span>
-              <input type="number" id="f-tasa-bcv" step="0.01" min="0" placeholder="0.00" oninput="onBcvRateChange(this.value)" class="w-20 bg-[#0D1322] border border-white/10 rounded-lg px-2 py-1 text-right text-xs font-bold text-gray-200 tabular-nums focus:outline-none focus:border-yellow-500/70" />
-            </div>
-          </div>
-          <div id="bs-amount-wrap" class="flex items-center justify-between pt-1.5 border-t border-white/10">
-            <label for="f-monto-bs" class="text-[11px] font-semibold text-yellow-400">Monto Total en Bs (Editable):</label>
-            <input type="number" id="f-monto-bs" step="0.01" min="0" placeholder="0.00" class="w-32 bg-[#0D1322] border border-yellow-500/40 rounded-lg px-2.5 py-1 text-right text-xs font-bold text-yellow-300 tabular-nums focus:outline-none focus:border-yellow-400" />
+            <span class="text-[11px] font-semibold text-gray-400">Total USD:</span>
+            <span id="f-total-usd" class="font-display text-base font-extrabold text-emerald-400 tabular-nums">$25.00</span>
           </div>
         </div>
 
@@ -588,7 +576,6 @@
     const PRIZE_ESTIMATED_COST = 1500;
     const MIN_TICKETS_TARGET = 80;
     const PIN_STORAGE_KEY = 'rifa_admin_pin_v1';
-    const BCV_STORAGE_KEY = 'rifa_last_bcv_rate_v1';
     const CACHE_STORAGE_KEY = 'rifa_tickets_cache_v1';
 
     let tickets = loadCachedTickets() || Array.from({ length: 100 }, (_, i) => ({
@@ -1087,20 +1074,9 @@
         ? 'Promo 2x $40 ($20 c/u)'
         : (isAvail ? '' : savedTarifa);
       document.getElementById('f-tarifa').value = autoTarifa;
-      const rawMetodo = first.metodo === 'Pago Móvil BCV' ? 'Pago Móvil' : first.metodo;
-      const validMetodos = ['Pago Móvil', 'Efectivo', 'Binance USDT'];
-      const savedMetodo = validMetodos.includes(rawMetodo) ? rawMetodo : '';
+      const validMetodos = ['Efectivo', 'Binance USDT'];
+      const savedMetodo = validMetodos.includes(first.metodo) ? first.metodo : '';
       document.getElementById('f-metodo').value = (!isAvail && savedMetodo) ? savedMetodo : '';
-
-      const savedBcv = localStorage.getItem(BCV_STORAGE_KEY) || '';
-      document.getElementById('f-tasa-bcv').value = savedBcv;
-
-      // Sumar el monto en Bs real de todos los boletos involucrados (evita dividir a la mitad al reabrir)
-      const initialBsGroup = nums.length === 1 && editingLinkedPeers.length > 0 && String(autoTarifa).includes('Promo')
-        ? [first, ...editingLinkedPeers]
-        : nums.map(n => tickets[parseInt(n, 10)]);
-      const initialTotalBs = initialBsGroup.reduce((sum, t) => sum + (Number(t?.montoBs) || 0), 0);
-      document.getElementById('f-monto-bs').value = initialTotalBs > 0 ? initialTotalBs.toFixed(2) : '';
 
       const nowStr = new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       document.getElementById('f-fecha').value = first.fecha || nowStr;
@@ -1123,7 +1099,7 @@
         }
       }
 
-      recalcModalTotals(initialTotalBs > 0);
+      recalcModalTotals();
       document.getElementById('edit-modal').classList.remove('hidden');
     }
 
@@ -1131,12 +1107,11 @@
       document.getElementById('edit-modal').classList.add('hidden');
     }
 
-    function recalcModalTotals(preserveBs = false) {
+    function recalcModalTotals() {
       const estado = document.querySelector('input[name="f-estado"]:checked')?.value || 'Pagado';
       const isGifted = estado === 'Regalado';
       const isFreeState = estado === 'Disponible' || isGifted;
       const tarifa = document.getElementById('f-tarifa').value;
-      const metodo = document.getElementById('f-metodo').value;
 
       // Ajustar visibilidad de campos de cobro cuando el boleto es Regalado / Cortesía
       document.getElementById('gifted-info-wrap')?.classList.toggle('hidden', !isGifted);
@@ -1198,25 +1173,6 @@
           : 25 * effectiveCount;
       }
       document.getElementById('f-total-usd').textContent = `$${totalUsd.toFixed(2)}`;
-
-      const isBs = metodo === 'Pago Móvil' && !isFreeState;
-      document.getElementById('bcv-rate-wrap')?.classList.toggle('hidden', !isBs);
-      document.getElementById('bs-amount-wrap')?.classList.toggle('hidden', !isBs);
-
-      if (!isBs) {
-        document.getElementById('f-monto-bs').value = '';
-        return;
-      }
-
-      const bcv = parseFloat(document.getElementById('f-tasa-bcv').value);
-      if (!preserveBs && bcv > 0) {
-        document.getElementById('f-monto-bs').value = totalUsd > 0 ? (totalUsd * bcv).toFixed(2) : '';
-      }
-    }
-
-    function onBcvRateChange(val) {
-      try { localStorage.setItem(BCV_STORAGE_KEY, val); } catch (_) {}
-      recalcModalTotals(false);
     }
 
     async function handleSaveTickets(e) {
@@ -1274,8 +1230,6 @@
       }
       targetNums = Array.from(new Set(targetNums)).sort();
 
-      const totalBs = isFreeState ? 0 : (parseFloat(document.getElementById('f-monto-bs').value) || 0);
-      const unitBs = targetNums.length > 0 ? Number((totalBs / targetNums.length).toFixed(2)) : 0;
       const fecha = document.getElementById('f-fecha').value.trim();
       const baseReferencia = stripPromoTag(document.getElementById('f-referencia').value.trim());
 
@@ -1325,7 +1279,7 @@
               metodo,
               tarifa,
               montoUsd: unitUsd,
-              montoBs: unitBs,
+              montoBs: 0,
               fecha,
               referencia: finalRef
             };
@@ -1391,7 +1345,6 @@
     function normalizePayMethod(m) {
       const val = String(m || '').trim();
       if (!val) return 'Sin especificar';
-      if (val === 'Pago Móvil BCV') return 'Pago Móvil';
       return val;
     }
 
@@ -1409,28 +1362,23 @@
         : (String(t.tarifa).includes('Promo') ? 20 : 25);
 
       let totalPaidUsd = 0;
-      let totalPaidBs = 0;
       let totalReservedUsd = 0;
 
       const byMethod = {
-        'Pago Móvil': { icon: '📱', color: 'emerald', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] },
-        'Efectivo': { icon: '💵', color: 'sky', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] },
-        'Binance USDT': { icon: '🟡', color: 'yellow', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] }
+        'Efectivo': { icon: '💵', color: 'sky', usd: 0, count: 0, reservedCount: 0, payers: [] },
+        'Binance USDT': { icon: '🟡', color: 'yellow', usd: 0, count: 0, reservedCount: 0, payers: [] }
       };
 
       paidTickets.forEach(t => {
         const usd = getUnitUsd(t);
-        const bs = Number(t.montoBs) || 0;
         const m = normalizePayMethod(t.metodo);
         totalPaidUsd += usd;
-        totalPaidBs += bs;
         if (!byMethod[m]) {
-          byMethod[m] = { icon: '💳', color: 'purple', usd: 0, bs: 0, count: 0, reservedCount: 0, payers: [] };
+          byMethod[m] = { icon: '💳', color: 'purple', usd: 0, count: 0, reservedCount: 0, payers: [] };
         }
         byMethod[m].usd += usd;
-        byMethod[m].bs += bs;
         byMethod[m].count += 1;
-        byMethod[m].payers.push({ numero: t.numero, nombre: t.nombre || 'Sin nombre', usd, bs });
+        byMethod[m].payers.push({ numero: t.numero, nombre: t.nombre || 'Sin nombre', usd });
       });
 
       reservedTickets.forEach(t => {
@@ -1442,14 +1390,12 @@
       const netUsd = totalPaidUsd - PRIZE_ESTIMATED_COST;
 
       const elTotUsd = document.getElementById('pay-total-usd');
-      const elTotBs = document.getElementById('pay-total-bs');
       const elTotCnt = document.getElementById('pay-total-count');
       const elResUsd = document.getElementById('pay-reserved-usd');
       const elResCnt = document.getElementById('pay-reserved-count');
       const elNet = document.getElementById('pay-net-usd');
 
       if (elTotUsd) elTotUsd.textContent = `$${totalPaidUsd.toLocaleString('en-US')}`;
-      if (elTotBs) elTotBs.textContent = `Bs. ${totalPaidBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       if (elTotCnt) {
         elTotCnt.textContent = giftedTickets.length > 0
           ? `${paidTickets.length} boleto(s) pagado(s) • 🎁 ${giftedTickets.length} regalado(s)`
@@ -1464,11 +1410,16 @@
 
       breakdownEl.innerHTML = Object.entries(byMethod).map(([name, info]) => {
         const pct = totalPaidUsd > 0 ? Math.round((info.usd / totalPaidUsd) * 100) : 0;
-        const barColor = name === 'Pago Móvil'
-          ? 'bg-emerald-400'
-          : name === 'Efectivo'
+        const barColor = name === 'Efectivo'
           ? 'bg-sky-400'
-          : 'bg-yellow-400';
+          : name === 'Binance USDT'
+          ? 'bg-yellow-400'
+          : 'bg-purple-400';
+        const subLabel = name === 'Efectivo'
+          ? 'Divisas ($ USD)'
+          : name === 'Binance USDT'
+          ? 'Cripto / USDT'
+          : 'Otro método';
 
         return `
           <div class="bg-[#080C18] border border-white/10 rounded-2xl p-3.5 space-y-2.5">
@@ -1484,7 +1435,7 @@
             </div>
             <div class="flex items-baseline justify-between tabular-nums">
               <span class="font-display text-xl font-extrabold text-emerald-400">$${info.usd.toLocaleString('en-US')}</span>
-              ${info.bs > 0 ? `<span class="text-xs font-bold text-yellow-300">Bs. ${info.bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>` : '<span class="text-[11px] text-gray-500">En divisas / USDT</span>'}
+              <span class="text-[11px] text-gray-500">${subLabel}</span>
             </div>
             <div class="w-full h-1.5 bg-gray-800 rounded-full overflow-hidden">
               <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
@@ -1498,7 +1449,7 @@
                         <span class="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded tabular-nums shrink-0">#${p.numero}</span>
                         <span class="text-[11px] font-semibold text-gray-200 truncate">${escapeHtml(p.nombre)}</span>
                       </div>
-                      <span class="text-[11px] font-bold text-emerald-400 tabular-nums shrink-0">$${p.usd}${p.bs > 0 ? ` <span class="text-[10px] text-yellow-300">(Bs.${p.bs.toLocaleString('es-VE', { maximumFractionDigits: 0 })})</span>` : ''}</span>
+                      <span class="text-[11px] font-bold text-emerald-400 tabular-nums shrink-0">$${p.usd}</span>
                     </button>
                   `).join('')
               }
@@ -1519,7 +1470,6 @@
 
       listEl.innerHTML = filteredPaid.map(t => {
         const usd = getUnitUsd(t);
-        const bs = Number(t.montoBs) || 0;
         const m = normalizePayMethod(t.metodo);
         return `
           <div class="bg-[#080C18] border border-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
@@ -1532,7 +1482,6 @@
             </button>
             <div class="text-right tabular-nums shrink-0">
               <div class="text-xs font-extrabold text-emerald-400">$${usd}</div>
-              ${bs > 0 ? `<div class="text-[10px] text-yellow-300">Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>` : ''}
             </div>
           </div>
         `;
